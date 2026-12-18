@@ -10,6 +10,8 @@ A web app for learning how large language models work, for people who lead teams
 |---|---|
 | `backend/` | FastAPI (Python 3.12); the question catalog is `app/data/questions.yaml` |
 | `frontend/` | React, TypeScript, Vite, Tailwind; the design tokens are in `src/index.css` |
+| `docs/ARCHITECTURE.md` | What exists today and where each responsibility lives |
+| `docs/adr/` | Why it is built this way, one file per decision ([index](docs/adr/README.md)) |
 | `docs/plan.md` | How the product works and in which order it is built |
 | `docs/curriculum.md` | Learning goals; every question belongs to one |
 
@@ -32,6 +34,7 @@ Run it: `.venv/bin/uvicorn app.main:app --reload` in `backend/`, `npm run dev` i
 | No commits to `main`, no private keys, no large files | ✓ | | |
 | Lint and format (ruff, ESLint with accessibility rules, Prettier) | ✓ | | ✓ |
 | Question catalog and curriculum | ✓ | | ✓ |
+| Docs: ADRs and their index, links, architecture overview | ✓ | | ✓ |
 | Types (mypy, tsc) | | ✓ | ✓ |
 | Tests with coverage (95 % lines; frontend branches 90 %) | | | ✓ |
 | Known vulnerabilities (pip-audit, npm audit) | | | ✓ |

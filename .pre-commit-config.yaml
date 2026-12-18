@@ -41,6 +41,13 @@ repos:
         language: system
         files: ^(docs/curriculum\.md|backend/app/(content|data)/.*)$
         pass_filenames: false
+      - id: docs
+        name: docs (ADRs, links, architecture overview)
+        entry: bash -c 'cd backend && .venv/bin/pytest tests/test_docs.py -q --no-cov'
+        language: system
+        # Every file, not just the docs: moving or deleting one can break a link or a named path.
+        always_run: true
+        pass_filenames: false
       - id: frontend-eslint
         name: eslint (frontend)
         entry: npm --prefix frontend run lint

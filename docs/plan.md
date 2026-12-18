@@ -47,6 +47,8 @@ A web app in English, for people with an IT background who lead teams that build
 
 ## Technology
 
+The reasons are in [ADR-0002](adr/0002-one-backend-one-frontend.md), what exists today in [ARCHITECTURE.md](ARCHITECTURE.md).
+
 - **Backend:** FastAPI, SQLAlchemy, Alembic, Postgres
 - **Frontend:** React, TypeScript, Vite, Tailwind; served from modelfluent.com, with the API on its own subdomain
 
@@ -64,7 +66,7 @@ A web app in English, for people with an IT background who lead teams that build
 | 7. Public launch, free | Legal pages, account deletion, abuse protection, landing page, small admin area | |
 | 8. Token sales | Payment, terms of sale | |
 
-Step 1 comes as three pull requests: accounts and sign-in, then practice and progress, then unlocking and guest access. The first one also adds the migration check to CI and keeps `@types/node` on the Node major version in Dependabot.
+Step 1 comes as three pull requests: accounts and sign-in, then practice and progress, then unlocking and guest access. Each adds its ADRs (sign-in and sessions, the learning model) and updates the architecture overview. The first one also adds the migration check to CI and keeps `@types/node` on the Node major version in Dependabot.
 
 ## How we know it works
 
