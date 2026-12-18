@@ -1,6 +1,6 @@
 # ModelFluent
 
-English web app for learning how LLMs work. Modelled on SKS Lotse, a separate app by the same owner.
+English web app for learning how LLMs work.
 
 ## Rules
 

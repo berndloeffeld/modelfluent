@@ -4,13 +4,13 @@ Status: Accepted
 
 ## Context
 
-ModelFluent is built and run by one person and has no users yet. It needs accounts, learning progress and AI checks. It follows SKS Lotse, a running app by the same owner with the same learning flow, so its solutions can be carried over.
+ModelFluent is built and run by one person and has no users yet. It needs accounts, learning progress and AI checks. The owner knows Python and FastAPI on the server and React in the browser well.
 
 Options:
 
 1. Several services, for example one for the AI check: each can be scaled and released alone, but there is more to deploy, monitor and debug.
-2. One full-stack JavaScript application: a single language, but nothing from the SKS Lotse backend could be reused.
-3. One Python backend and one JavaScript frontend, as in SKS Lotse.
+2. One full-stack JavaScript application: a single language, but it gives up the owner's experience with Python on the server.
+3. One Python backend and one JavaScript frontend.
 
 ## Decision
 
@@ -22,7 +22,7 @@ Option 3:
 
 ## Consequences
 
-- Little to operate, and proven code can be taken over from SKS Lotse.
+- Little to operate, on tools the owner already knows.
 - Two languages and two sets of dependencies to keep up to date.
 - Two origins: the browser needs CORS rules, and the session cookie has to work across the subdomain.
 - Package boundaries in the backend need discipline, because no network boundary enforces them.
