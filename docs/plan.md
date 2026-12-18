@@ -63,10 +63,10 @@ The reasons are in [ADR-0002](adr/0002-one-backend-one-frontend.md) and [ADR-000
 | 4. Closed beta | Online for invited testers | |
 | 5. Remaining content | Module by module, each with its cases | |
 | 6. Checkpoint | Mixed check across several modules | |
-| 7. Public launch, free | Legal pages, account deletion, abuse protection, small admin area | |
+| 7. Public launch, free | Terms of use, account deletion, abuse protection, small admin area | |
 | 8. Token sales | Payment, terms of sale | |
 
-The landing page was brought forward from step 7, so that the domain can be found early. Until there is a sign-up, it leads to the contact address.
+The landing page was brought forward from step 7, so that the domain can be found early. Until there is a sign-up, it leads to the contact address. An imprint and a privacy notice for the landing page are there as well; the privacy notice has to grow with every step that processes personal data.
 
 Step 1 comes as three pull requests: accounts and sign-in, then practice and progress, then unlocking and guest access. Each adds its ADRs (sign-in and sessions, the learning model) and updates the architecture overview. The first one also adds the migration check to CI and keeps `@types/node` on the Node major version in Dependabot.
 
