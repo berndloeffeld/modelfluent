@@ -9,7 +9,7 @@ A web app for learning how large language models work, for people who lead teams
 | Path | Content |
 |---|---|
 | `backend/` | FastAPI (Python 3.12); the question catalog is `app/data/questions.yaml` |
-| `frontend/` | React, TypeScript, Vite |
+| `frontend/` | React, TypeScript, Vite, Tailwind; the design tokens are in `src/index.css` |
 | `docs/plan.md` | How the product works and in which order it is built |
 | `docs/curriculum.md` | Learning goals; every question belongs to one |
 
