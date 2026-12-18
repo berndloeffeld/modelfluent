@@ -1,12 +1,12 @@
 # ModelFluent plan
 
-As of 2026-12-18. Step 0 is done; nothing of the app itself is built yet. What learners learn is in [curriculum.md](curriculum.md), this file says how the product works and in which order it is built.
+As of 2026-12-18. Step 0 is done and the landing page is built; nothing of the app itself is built yet. What learners learn is in [curriculum.md](curriculum.md), this file says how the product works and in which order it is built.
 
 Items marked *(proposed)* are not decided yet.
 
 ## Goal
 
-A web app in English, for people with an IT background who lead teams that build with large language models. Learners answer in their own words, reveal the model answer, grade themselves, and repeat until it sticks.
+A web app in English, for professionals and leaders who work with large language models, above all engineering managers and product managers. It is not made for software developers. Learners answer in their own words, reveal the model answer, grade themselves, and repeat until it sticks.
 
 ## Who can do what
 
@@ -47,10 +47,10 @@ A web app in English, for people with an IT background who lead teams that build
 
 ## Technology
 
-The reasons are in [ADR-0002](adr/0002-one-backend-one-frontend.md), what exists today in [ARCHITECTURE.md](ARCHITECTURE.md).
+The reasons are in [ADR-0002](adr/0002-one-backend-one-frontend.md) and [ADR-0005](adr/0005-backend-serves-the-frontend.md), what exists today in [ARCHITECTURE.md](ARCHITECTURE.md).
 
 - **Backend:** FastAPI, SQLAlchemy, Alembic, Postgres
-- **Frontend:** React, TypeScript, Vite, Tailwind; served from modelfluent.com, with the API on its own subdomain
+- **Frontend:** React, TypeScript, Vite, Tailwind; built into static files that the backend serves from modelfluent.com, with the API under `/api`
 
 ## Steps
 
@@ -63,8 +63,10 @@ The reasons are in [ADR-0002](adr/0002-one-backend-one-frontend.md), what exists
 | 4. Closed beta | Online for invited testers | |
 | 5. Remaining content | Module by module, each with its cases | |
 | 6. Checkpoint | Mixed check across several modules | |
-| 7. Public launch, free | Legal pages, account deletion, abuse protection, landing page, small admin area | |
+| 7. Public launch, free | Legal pages, account deletion, abuse protection, small admin area | |
 | 8. Token sales | Payment, terms of sale | |
+
+The landing page was brought forward from step 7, so that the domain can be found early. Until there is a sign-up, it leads to the contact address.
 
 Step 1 comes as three pull requests: accounts and sign-in, then practice and progress, then unlocking and guest access. Each adds its ADRs (sign-in and sessions, the learning model) and updates the architecture overview. The first one also adds the migration check to CI and keeps `@types/node` on the Node major version in Dependabot.
 

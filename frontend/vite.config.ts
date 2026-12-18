@@ -5,6 +5,8 @@ import { defineConfig } from 'vite'
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  // A test compares the landing page with the curriculum, which lies outside this folder.
+  server: { fs: { allow: ['.', '../docs'] } },
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],

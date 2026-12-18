@@ -2,8 +2,8 @@
 
 Status: draft for review. No questions written yet.
 
-**Learner:** works in IT, uses chatbots a lot, knows some background from news and short videos.
-**Aim:** understand LLMs well enough to lead product and software engineers who work with agentic coding: make decisions, spot risks, and check claims, both when the team builds with LLMs and when an LLM is part of the product.
+**Learner:** a professional or leader, typically an engineering manager or product manager, not a software developer; uses chatbots a lot, knows some background from news and short videos.
+**Aim:** understand how LLMs work and what follows for teams that use them, including for agentic coding: make decisions, spot risks, and check claims, both when the team builds with LLMs and when an LLM is part of the product.
 **Out of scope:** formulas, derivations, writing code, product comparisons and prices.
 
 **Size:** 9 modules, 30 units, 100 goals, 300 questions (6 to 12 per unit).
@@ -178,7 +178,7 @@ Every goal completes the sentence "You can ...".
 - **8.3.3** roll out a model or prompt change safely
 - **8.3.4** judge dependence on one provider, and which safeguards are worth the effort
 
-## Module 9: Leading the team
+## Module 9: Organising the work
 
 ### 9.1 Roles and ownership
 - **9.1.1** make clear who is responsible for code that an agent wrote
@@ -221,7 +221,7 @@ A mixed check across everything learned so far: 20 questions from the unlocked m
 
 ## Not planned for now
 
-Separate tracks for team leads, product engineers and software engineers. The questions are written for people who lead a team; other tracks follow only if there is demand.
+Separate tracks per role. The questions are written for engineering managers, product managers and other professionals and leaders; tracks, for example for software engineers, follow only if there is demand.
 
 ## Sources
 
