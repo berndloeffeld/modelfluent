@@ -6,7 +6,7 @@ Items marked *(proposed)* are not decided yet.
 
 ## Goal
 
-A web app in English, for people with an IT background who lead teams that build with large language models. Learners answer in their own words, reveal the model answer, grade themselves, and repeat until it sticks.
+A web app in English, for professionals and leaders who work with large language models, above all engineering managers and product managers. It is not made for software developers. Learners answer in their own words, reveal the model answer, grade themselves, and repeat until it sticks.
 
 ## Who can do what
 

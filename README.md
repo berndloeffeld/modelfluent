@@ -1,6 +1,6 @@
 # ModelFluent
 
-A web app for learning how large language models work, for people who lead teams that build with them. Learners answer in their own words, reveal the model answer, grade themselves, and repeat until it sticks.
+A web app for learning how large language models work, for engineering managers, product managers and other professionals and leaders who work with AI, not for software developers. Learners answer in their own words, reveal the model answer, grade themselves, and repeat until it sticks.
 
 **Status:** early development. The quality gates and a landing page are in place; the app itself is not built yet. What comes next is in [docs/plan.md](docs/plan.md), the planned content in [docs/curriculum.md](docs/curriculum.md).
 

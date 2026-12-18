@@ -36,10 +36,10 @@ export function App() {
         <div className="border-b border-line bg-band px-6 py-16 text-center sm:py-24">
           <div className="mx-auto flex max-w-3xl flex-col items-center gap-6">
             <p className="text-caption font-semibold tracking-widest text-accent uppercase">In development</p>
-            <h1 className="text-display text-balance">Know enough about LLMs to lead the team that builds with them</h1>
+            <h1 className="text-display text-balance">Become fluent in large language models</h1>
             <p className="max-w-2xl text-pretty text-muted">
-              ModelFluent teaches how large language models work, without formulas and without code. For people with an
-              IT background who decide, review and answer for what their team builds with AI.
+              Understand how LLMs and AI agents work, what they can do and where they fail. For engineering managers,
+              product managers and other professionals and leaders who work with AI. No code, no formulas.
             </p>
             <a className={buttonClass('primary')} href={INVITE}>
               Ask for a beta invite

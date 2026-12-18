@@ -7,7 +7,7 @@ import { App } from './App'
 test('shows the product name and what it is for', () => {
   render(<App />)
   expect(screen.getByRole('banner')).toHaveTextContent('modelfluent')
-  expect(screen.getByRole('heading', { level: 1, name: /lead the team that builds with them/ })).toBeInTheDocument()
+  expect(screen.getByRole('heading', { level: 1, name: /fluent in large language models/ })).toBeInTheDocument()
 })
 
 test('leads to the contact address', () => {
