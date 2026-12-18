@@ -62,7 +62,7 @@ repos:
         pass_filenames: false
       - id: backend-mypy
         name: mypy (backend)
-        entry: bash -c 'cd backend && .venv/bin/mypy app tests'
+        entry: bash -c 'cd backend && .venv/bin/mypy app tests migrations'
         language: system
         files: ^backend/.*\.py$
         pass_filenames: false
