@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ModelFluent
+.DS_Store
+node_modules/
+frontend/dist/
+frontend/coverage/
+.claude/settings.local.json
