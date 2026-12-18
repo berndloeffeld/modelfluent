@@ -29,3 +29,8 @@ ignore_missing_imports = true
 warn_unused_ignores = true
 warn_redundant_casts = true
 check_untyped_defs = true
+
+# The database URL comes from the environment (app/database.py), so there is no alembic.ini.
+[tool.alembic]
+script_location = "%(here)s/migrations"
+prepend_sys_path = ["."]

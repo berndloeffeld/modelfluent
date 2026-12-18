@@ -2,7 +2,7 @@
 
 What exists today: the parts of the system, how they fit together, and where each responsibility lives. Why it is built this way is in the [ADRs](adr/README.md), what comes next in the [plan](plan.md). A part is added here in the pull request that builds it, not before.
 
-> **State (2026-12-18): scaffold.** The backend answers a health check and serves the frontend, which is a static landing page that calls no API yet. Both ship as one image. There is no database, no sign-in and no external service.
+> **State (2026-12-18): scaffold.** The backend answers a health check and serves the frontend, which is a static landing page that calls no API yet. Both ship as one image. The first table and its migration exist, but the app does not connect to a database yet. There is no sign-in and no external service.
 
 ## Overview
 
@@ -30,6 +30,9 @@ One FastAPI application, Python 3.12. The `Dockerfile` in the root builds the fr
 | Path | Responsibility |
 |---|---|
 | `backend/app/main.py` | Creates the application; serves `GET /health` and, if there is a build, the built frontend |
+| `backend/app/database.py` | Reads the database address from `DATABASE_URL`; base class of all tables. Only the migrations use it so far |
+| `backend/app/models.py` | The tables: so far only `users`, the accounts |
+| `backend/migrations/` | Alembic migrations, one file per change of the tables. Not part of the image yet |
 | `backend/app/content/` | Format and rules of the question catalog, and the function that loads and validates it. Only the tests call it so far |
 | `backend/app/data/` | The question catalog itself, `questions.yaml` |
 

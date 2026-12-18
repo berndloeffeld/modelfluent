@@ -1,6 +1,6 @@
 # ModelFluent plan
 
-As of 2026-12-18. Step 0 is done and the landing page is built; nothing of the app itself is built yet. What learners learn is in [curriculum.md](curriculum.md), this file says how the product works and in which order it is built.
+As of 2026-12-18. Step 0 is done, the landing page is built, and step 1 has begun with the database setup; learners cannot use anything of the app yet. What learners learn is in [curriculum.md](curriculum.md), this file says how the product works and in which order it is built.
 
 Items marked *(proposed)* are not decided yet.
 
@@ -57,7 +57,7 @@ The reasons are in [ADR-0002](adr/0002-one-backend-one-frontend.md) and [ADR-000
 | Step | Result | Status |
 |---|---|---|
 | 0. Quality gates | Hooks, CI, Dependabot, licence, curriculum, protected `main` | done |
-| 1. Accounts and learning | Sign-in, practice, progress, unlocking and guest access; runs locally | next |
+| 1. Accounts and learning | Sign-in, practice, progress, unlocking and guest access; runs locally | in progress |
 | 2. AI check | For questions, paid with starting tokens | |
 | 3. Pilot content | Module 1, the unit "Tests and review", and the case "Should we merge this?" (42 questions and 1 case), proofread by the owner | |
 | 4. Closed beta | Online for invited testers | |
@@ -68,7 +68,7 @@ The reasons are in [ADR-0002](adr/0002-one-backend-one-frontend.md) and [ADR-000
 
 The landing page was brought forward from step 7, so that the domain can be found early. Until there is a sign-up, it offers only the contact address. An imprint and a privacy notice for the landing page are there as well; the privacy notice has to grow with every step that processes personal data.
 
-Step 1 comes as three pull requests: accounts and sign-in, then practice and progress, then unlocking and guest access. Each adds its ADRs (sign-in and sessions, the learning model) and updates the architecture overview. The first one also adds the migration check to CI and keeps `@types/node` on the Node major version in Dependabot.
+Step 1 comes as four pull requests: the database setup with the accounts table and the migration check in CI (done), then sign-in, then practice and progress, then unlocking and guest access. They add their ADRs (sign-in and sessions, the learning model) and update the architecture overview.
 
 ## How we know it works
 

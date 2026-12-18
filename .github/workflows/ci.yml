@@ -34,16 +34,30 @@ jobs:
       - run: pip install -r requirements-dev.txt
       - run: ruff check .
       - run: ruff format --check .
-      - run: mypy app tests
+      - run: mypy app tests migrations
       # Known vulnerabilities in the locked runtime and dev dependencies. The lock is complete and
       # hash-pinned, so nothing is resolved again.
       - run: pip-audit -r requirements-dev.txt --require-hashes --disable-pip
 
   # Includes the checks of the question catalog (backend/tests/test_catalog.py) and of the docs
-  # (backend/tests/test_docs.py).
+  # (backend/tests/test_docs.py), and runs the migrations up and down (backend/tests/test_database.py).
   backend-test:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    services:
+      db:
+        # Same major version as compose.yaml.
+        image: postgres:18
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U postgres"
+          --health-interval 2s
+          --health-retries 30
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
     defaults:
       run:
         working-directory: backend

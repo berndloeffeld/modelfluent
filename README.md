@@ -2,7 +2,7 @@
 
 A web app for learning how large language models work, for engineering managers, product managers and other professionals and leaders who work with AI, not for software developers. Learners answer in their own words, reveal the model answer, grade themselves, and repeat until it sticks.
 
-**Status:** early development. The quality gates and a landing page are in place; the app itself is not built yet. What comes next is in [docs/plan.md](docs/plan.md), the planned content in [docs/curriculum.md](docs/curriculum.md).
+**Status:** early development. The quality gates, a landing page and the database setup are in place; the app itself is not built yet. What comes next is in [docs/plan.md](docs/plan.md), the planned content in [docs/curriculum.md](docs/curriculum.md).
 
 ## Layout
 
@@ -11,6 +11,7 @@ A web app for learning how large language models work, for engineering managers,
 | `backend/` | FastAPI (Python 3.12); the question catalog is `app/data/questions.yaml` |
 | `frontend/` | React, TypeScript, Vite, Tailwind; the design tokens are in `src/index.css` |
 | `Dockerfile` | Builds both into the one image that goes live |
+| `compose.yaml` | Postgres for local development |
 | `docs/ARCHITECTURE.md` | What exists today and where each responsibility lives |
 | `docs/adr/` | Why it is built this way, one file per decision ([index](docs/adr/README.md)) |
 | `docs/plan.md` | How the product works and in which order it is built |
@@ -18,7 +19,7 @@ A web app for learning how large language models work, for engineering managers,
 
 ## Setup
 
-Needs Python 3.12, Node 24 and [pre-commit](https://pre-commit.com).
+Needs Python 3.12, Node 24, Docker and [pre-commit](https://pre-commit.com).
 
 ```bash
 (cd backend && python3.12 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt)
@@ -30,6 +31,18 @@ Run it: `.venv/bin/uvicorn app.main:app --reload` in `backend/`, `npm run dev` i
 
 As one image, the way it goes live: `docker build -t modelfluent . && docker run -p 10000:10000 modelfluent`, then open <http://localhost:10000>.
 
+## Database
+
+Only the migrations and their test use the database so far; the app runs without one. From `backend/`:
+
+```bash
+docker compose up -d --wait
+export DATABASE_URL=postgresql://modelfluent:modelfluent@localhost:5433/modelfluent
+.venv/bin/alembic upgrade head
+```
+
+After a change in `app/models.py`: `.venv/bin/alembic revision --autogenerate --rev-id <next number> -m "<what changes>"`, then read and correct the generated file. The full `pytest` run needs `DATABASE_URL`. The migration test works in a database of its own and leaves yours alone. Without the variable it is skipped and the coverage limit is missed; `pytest --no-cov` still runs the rest.
+
 ## Quality gates
 
 | Gate | On commit | On push | CI |
@@ -40,6 +53,7 @@ As one image, the way it goes live: `docker build -t modelfluent . && docker run
 | Docs: ADRs and their index, links, architecture overview | ✓ | | ✓ |
 | Types (mypy, tsc) | | ✓ | ✓ |
 | Tests with coverage (95 % lines; frontend branches 90 %) | | | ✓ |
+| Migrations run up and down on Postgres and match the models | | | ✓ |
 | Known vulnerabilities (pip-audit, npm audit) | | | ✓ |
 | Production build, and the image starts and serves the page | | | ✓ |
 
