@@ -9,7 +9,7 @@ COPY frontend/ ./
 RUN npm run build
 
 # Same version as .python-version.
-FROM python:3.12.14-slim
+FROM python:3.12.16-slim
 ENV PYTHONUNBUFFERED=1
 WORKDIR /app/backend
 COPY backend/requirements.txt ./
