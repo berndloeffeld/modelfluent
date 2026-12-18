@@ -99,3 +99,18 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npx vitest run --coverage
+
+  # The image that goes live: it builds, starts, and serves the page and the API.
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: docker build -t modelfluent .
+      - run: docker run -d --name app -p 8000:10000 modelfluent
+      - run: curl -fsS --retry 10 --retry-delay 1 --retry-all-errors http://localhost:8000/health
+      - run: curl -fsS http://localhost:8000/ | grep -q '<h1'
+      - if: failure()
+        run: docker logs app

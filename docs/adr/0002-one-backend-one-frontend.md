@@ -1,6 +1,6 @@
 # 0002. One backend, one frontend
 
-Status: Accepted
+Status: Accepted, amended by [ADR-0005](0005-backend-serves-the-frontend.md)
 
 ## Context
 

@@ -49,3 +49,17 @@ updates:
     groups:
       pre-commit-hooks:
         patterns: ["*"]
+
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 5
+    ignore:
+      # A new Node major or Python minor is a decision: it also changes .nvmrc and .python-version.
+      - dependency-name: node
+        update-types: ["version-update:semver-major"]
+      - dependency-name: python
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]

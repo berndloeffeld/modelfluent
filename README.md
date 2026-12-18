@@ -10,6 +10,7 @@ A web app for learning how large language models work, for people who lead teams
 |---|---|
 | `backend/` | FastAPI (Python 3.12); the question catalog is `app/data/questions.yaml` |
 | `frontend/` | React, TypeScript, Vite, Tailwind; the design tokens are in `src/index.css` |
+| `Dockerfile` | Builds both into the one image that goes live |
 | `docs/ARCHITECTURE.md` | What exists today and where each responsibility lives |
 | `docs/adr/` | Why it is built this way, one file per decision ([index](docs/adr/README.md)) |
 | `docs/plan.md` | How the product works and in which order it is built |
@@ -25,7 +26,9 @@ Needs Python 3.12, Node 24 and [pre-commit](https://pre-commit.com).
 pre-commit install --install-hooks -t pre-commit -t pre-push
 ```
 
-Run it: `.venv/bin/uvicorn app.main:app --reload` in `backend/`, `npm run dev` in `frontend/`.
+Run it: `.venv/bin/uvicorn app.main:app --reload` in `backend/`, `npm run dev` in `frontend/`. After `npm run build` in `frontend/` and a restart, the backend serves the built page as well.
+
+As one image, the way it goes live: `docker build -t modelfluent . && docker run -p 10000:10000 modelfluent`, then open <http://localhost:10000>.
 
 ## Quality gates
 
@@ -38,7 +41,7 @@ Run it: `.venv/bin/uvicorn app.main:app --reload` in `backend/`, `npm run dev` i
 | Types (mypy, tsc) | | ✓ | ✓ |
 | Tests with coverage (95 % lines; frontend branches 90 %) | | | ✓ |
 | Known vulnerabilities (pip-audit, npm audit) | | | ✓ |
-| Production build | | | ✓ |
+| Production build, and the image starts and serves the page | | | ✓ |
 
 Dependabot proposes updates every Monday.
 

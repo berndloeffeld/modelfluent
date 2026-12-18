@@ -47,10 +47,10 @@ A web app in English, for people with an IT background who lead teams that build
 
 ## Technology
 
-The reasons are in [ADR-0002](adr/0002-one-backend-one-frontend.md), what exists today in [ARCHITECTURE.md](ARCHITECTURE.md).
+The reasons are in [ADR-0002](adr/0002-one-backend-one-frontend.md) and [ADR-0005](adr/0005-backend-serves-the-frontend.md), what exists today in [ARCHITECTURE.md](ARCHITECTURE.md).
 
 - **Backend:** FastAPI, SQLAlchemy, Alembic, Postgres
-- **Frontend:** React, TypeScript, Vite, Tailwind; served from modelfluent.com, with the API on its own subdomain
+- **Frontend:** React, TypeScript, Vite, Tailwind; built into static files that the backend serves from modelfluent.com, with the API under `/api`
 
 ## Steps
 
