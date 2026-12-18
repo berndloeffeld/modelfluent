@@ -6,10 +6,6 @@ WORKDIR /app/frontend
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci
 COPY frontend/ ./
-# The operator's postal address for the imprint, e.g. "Example Street 1|12345 Example City|Germany".
-# Not a secret, but personal: it is set where the image is built, never in this repository.
-ARG VITE_OPERATOR_ADDRESS
-RUN test -n "$VITE_OPERATOR_ADDRESS" || { echo "VITE_OPERATOR_ADDRESS is not set" >&2; exit 1; }
 RUN npm run build
 
 # Same version as .python-version.

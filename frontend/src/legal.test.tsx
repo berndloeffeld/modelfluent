@@ -1,7 +1,8 @@
 import { render, screen } from '@testing-library/react'
-import { expect, test, vi } from 'vitest'
+import { expect, test } from 'vitest'
 
 import { PAGES } from './pages'
+import { CONTACT, OPERATOR } from './site'
 
 test.each(PAGES)('$path leads to the imprint and the privacy notice', ({ Page }) => {
   render(<Page />)
@@ -10,16 +11,8 @@ test.each(PAGES)('$path leads to the imprint and the privacy notice', ({ Page })
 })
 
 test.each(PAGES.filter(({ path }) => path !== '/'))('$path names the operator and the address', ({ Page }) => {
-  vi.stubEnv('VITE_OPERATOR_ADDRESS', 'Example Street 1 | 12345 Example City')
   render(<Page />)
-  for (const text of ['Bernd Löffeld', 'Example Street 1', '12345 Example City', 'contact@modelfluent.com']) {
+  for (const text of [...OPERATOR, CONTACT]) {
     expect(screen.getByText(text)).toBeInTheDocument()
   }
-})
-
-test('a missing address is easy to notice', () => {
-  vi.stubEnv('VITE_OPERATOR_ADDRESS', '')
-  const [, { Page }] = PAGES
-  render(<Page />)
-  expect(screen.getByText(/Address not set/)).toBeInTheDocument()
 })

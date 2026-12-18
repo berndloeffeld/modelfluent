@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-import { CONTACT, operatorLines } from '../site'
+import { CONTACT, OPERATOR } from '../site'
 
 // The body of a legal page: a narrow column of sections.
 export function LegalText({ children }: { children: ReactNode }) {
@@ -20,7 +20,7 @@ export function OperatorContact() {
   return (
     <>
       <address className="not-italic">
-        {operatorLines().map((line) => (
+        {OPERATOR.map((line) => (
           <span key={line} className="block">
             {line}
           </span>

@@ -42,7 +42,8 @@ A single-page app: React and TypeScript, styled with Tailwind, built by Vite int
 | `frontend/src/main.tsx` | Entry point: loads the fonts and styles, mounts the app. In the production build only the fonts and styles remain |
 | `frontend/src/pages.ts` | The list of all pages |
 | `frontend/src/App.tsx` | The landing page |
-| `frontend/src/ImprintPage.tsx`, `frontend/src/PrivacyPage.tsx` | The legal pages. The operator's address comes from the build variable `VITE_OPERATOR_ADDRESS` |
+| `frontend/src/ImprintPage.tsx`, `frontend/src/PrivacyPage.tsx` | The legal pages |
+| `frontend/src/site.ts` | Contact address and operator |
 | `frontend/index.html` | Title, description and link preview of the landing page |
 | `frontend/scripts/prerender.js` | Last step of the build: writes every page as an HTML file and removes the script |
 | `frontend/public/` | Files served as they are: icon, link preview image, `robots.txt`, `sitemap.xml` |

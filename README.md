@@ -28,7 +28,7 @@ pre-commit install --install-hooks -t pre-commit -t pre-push
 
 Run it: `.venv/bin/uvicorn app.main:app --reload` in `backend/`, `npm run dev` in `frontend/`. After `npm run build` in `frontend/` and a restart, the backend serves the built page as well.
 
-As one image, the way it goes live: `docker build --build-arg 'VITE_OPERATOR_ADDRESS=Example Street 1|12345 Example City' -t modelfluent . && docker run -p 10000:10000 modelfluent`, then open <http://localhost:10000>. The build needs the address for the imprint; the real one is never committed.
+As one image, the way it goes live: `docker build -t modelfluent . && docker run -p 10000:10000 modelfluent`, then open <http://localhost:10000>.
 
 ## Quality gates
 

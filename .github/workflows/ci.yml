@@ -108,10 +108,10 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - run: docker build --build-arg 'VITE_OPERATOR_ADDRESS=Example Street 1|12345 Example City' -t modelfluent .
+      - run: docker build -t modelfluent .
       - run: docker run -d --name app -p 8000:10000 modelfluent
       - run: curl -fsS --retry 10 --retry-delay 1 --retry-all-errors http://localhost:8000/health
       - run: curl -fsS http://localhost:8000/ | grep -q '<h1'
-      - run: curl -fsS http://localhost:8000/imprint/ | grep -q 'Example Street 1'
+      - run: curl -fsS http://localhost:8000/imprint/ | grep -q 'Bernd Löffeld'
       - if: failure()
         run: docker logs app
