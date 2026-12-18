@@ -39,6 +39,12 @@ A web app in English, for people with an IT background who lead teams that build
 - Signing out ends the session on every device *(proposed)*.
 - During the closed beta, only listed addresses can sign in.
 
+## Design
+
+- Black ground, one accent colour (orange), everything else in white and greys. Red appears only for errors and for deleting for good.
+- Serif headings, sans-serif text. Both fonts are served by the app itself, not by a third party.
+- At most one orange button per view. The three grades look alike, so that the design does not push an answer.
+
 ## Technology
 
 - **Backend:** FastAPI, SQLAlchemy, Alembic, Postgres
