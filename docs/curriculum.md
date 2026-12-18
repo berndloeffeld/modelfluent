@@ -7,6 +7,8 @@ Status: draft for review. No questions written yet.
 **Out of scope:** formulas, derivations, writing code, product comparisons and prices.
 
 **Size:** 9 modules, 30 units, 100 goals, 300 questions (6 to 12 per unit).
+On top of that: 7 [cases](#cases) and a [checkpoint](#checkpoint).
+
 Each goal gets three questions from different angles, normally one per depth:
 
 - **Explain**: say what it is, in your own words.
@@ -192,6 +194,34 @@ Every goal completes the sentence "You can ...".
 - **9.3.1** plan a rollout in small steps, with a goal and a stop criterion
 - **9.3.2** keep core skills alive and help junior engineers learn
 - **9.3.3** build shared learning in the team, including from failures
+
+## Cases
+
+Cases train judgement on realistic material: a specification, a pull request, a session log, a report. They come on top of the 300 questions.
+
+**Flow:** read the material, then work through about five steps that build on each other. For each step: answer in your own words, reveal the worked solution, and give yourself points. The result at the end says what the decision would have meant for the team.
+
+**Access:** a case opens once its module is completed. "Should we merge this?" is the sample case: open to everyone from the start, without an account.
+
+| Case | Material | Module | What you decide |
+|---|---|---|---|
+| Should we merge this? | Requirement, an agent's pull request, its report "All tests pass" | 6 | Merge, rework or reject, and what to change so it does not happen again |
+| The vague ticket | A requirement that an agent will misread | 6 | What to clarify before any code is written |
+| The agent that got lost | Log of an agent session | 5 | Where it went wrong, and which limits would have helped |
+| The poisoned email | An assistant with mailbox access and a manipulated message | 7 | Which rights the assistant may keep |
+| Ship the new model? | Eval results of the old and the new model | 7 | Switch, wait or test further |
+| The great demo | Product idea, convincing demo, first user feedback | 8 | Whether and how to build it |
+| The 40 % claim | Report on alleged productivity gains | 9 | What to believe, and what to measure yourself |
+
+"Should we merge this?" is written first and tests the format.
+
+## Checkpoint
+
+A mixed check across everything learned so far: 20 questions from the unlocked modules, mostly "Decide". No hints, and the model answers appear only at the end. There is no time limit and no pass mark: the result shows strengths and gaps per module. It follows once several modules are complete.
+
+## Not planned for now
+
+Separate tracks for team leads, product engineers and software engineers. The questions are written for people who lead a team; other tracks follow only if there is demand.
 
 ## Sources
 

@@ -2,7 +2,7 @@
 
 A web app for learning how large language models work, for people who lead teams that build with them. Learners answer in their own words, reveal the model answer, grade themselves, and repeat until it sticks.
 
-**Status:** early development. The quality gates are in place; the app itself is not built yet. The planned content is in [docs/curriculum.md](docs/curriculum.md).
+**Status:** early development. The quality gates are in place; the app itself is not built yet. What comes next is in [docs/plan.md](docs/plan.md), the planned content in [docs/curriculum.md](docs/curriculum.md).
 
 ## Layout
 
@@ -10,6 +10,7 @@ A web app for learning how large language models work, for people who lead teams
 |---|---|
 | `backend/` | FastAPI (Python 3.12); the question catalog is `app/data/questions.yaml` |
 | `frontend/` | React, TypeScript, Vite |
+| `docs/plan.md` | How the product works and in which order it is built |
 | `docs/curriculum.md` | Learning goals; every question belongs to one |
 
 ## Setup

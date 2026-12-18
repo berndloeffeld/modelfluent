@@ -1,0 +1,74 @@
+# ModelFluent plan
+
+As of 2026-12-18. Step 0 is done; nothing of the app itself is built yet. What learners learn is in [curriculum.md](curriculum.md), this file says how the product works and in which order it is built.
+
+Items marked *(proposed)* are not decided yet.
+
+## Goal
+
+A web app in English, for people with an IT background who lead teams that build with large language models. Learners answer in their own words, reveal the model answer, grade themselves, and repeat until it sticks.
+
+## Who can do what
+
+| Access | Includes |
+|---|---|
+| Guest | Module 1 and the sample case, nothing is saved *(proposed)* |
+| Free account | All questions, model answers, progress, unlocking, and a few tokens to start with |
+| Tokens | AI checks: 1 token per question; bought in packages, no subscription |
+
+## Learning
+
+- **Content:** 300 questions in 9 modules and 30 units, plus 7 cases and a checkpoint.
+- **Grading:** Correct, Partly correct or Incorrect, always decided by the learner.
+- **Learned:** a question counts as learned once correct answers, spread over days, show that it is remembered. When it fades, it comes back.
+- **Next unit:** opens when every question of the unit was answered correctly once *(proposed)*.
+- **Next module:** opens when every question of the module was answered correctly once and 60 % are learned.
+- **Further rules** *(proposed)*: what is open stays open; due reviews come before new questions; "Open anyway" keeps one hard question from blocking a learner.
+
+## AI check
+
+- Suggests a grade with short feedback in English. The learner decides.
+- The model sees the question, the model answer, the learner's answer, and related questions. Nothing about the account.
+- Text in an answer is never treated as an instruction.
+- A daily limit and a spending limit apply.
+- For cases: decided once the first case exists.
+
+## Accounts
+
+- Sign-in with an email address and a six-digit code. No password.
+- Signing out ends the session on every device *(proposed)*.
+- During the closed beta, only listed addresses can sign in.
+
+## Technology
+
+- **Backend:** FastAPI, SQLAlchemy, Alembic, Postgres
+- **Frontend:** React, TypeScript, Vite, Tailwind; served from modelfluent.com, with the API on its own subdomain
+
+## Steps
+
+| Step | Result | Status |
+|---|---|---|
+| 0. Quality gates | Hooks, CI, Dependabot, licence, curriculum, protected `main` | done |
+| 1. Accounts and learning | Sign-in, practice, progress, unlocking and guest access; runs locally | next |
+| 2. AI check | For questions, paid with starting tokens | |
+| 3. Pilot content | Module 1, the unit "Tests and review", and the case "Should we merge this?" (42 questions and 1 case), proofread by the owner | |
+| 4. Closed beta | Online for invited testers | |
+| 5. Remaining content | Module by module, each with its cases | |
+| 6. Checkpoint | Mixed check across several modules | |
+| 7. Public launch, free | Legal pages, account deletion, abuse protection, landing page, small admin area | |
+| 8. Token sales | Payment, terms of sale | |
+
+Step 1 comes as three pull requests: accounts and sign-in, then practice and progress, then unlocking and guest access. The first one also adds the migration check to CI and keeps `@types/node` on the Node major version in Dependabot.
+
+## How we know it works
+
+- **Automated:** sign-in (wrong, expired and repeated codes), every route except sign-in and health needs a session or is meant for guests, the learning model, unlocking, and the question catalog. Migrations run up and down against Postgres.
+- **By hand, before each release:** sign in, practise, grade, reload and sign out in a browser, also at phone width.
+- **In the beta:** progress survives restarts and new versions.
+
+## Open questions
+
+1. Are the items marked *(proposed)* right?
+2. Should the pilot also include the unit "Choosing the use case" (12 questions)?
+3. Which free sources cover training bias, benchmarks, and privacy and law?
+4. Should cases get an AI check, and at what price?
