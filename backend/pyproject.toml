@@ -1,0 +1,31 @@
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "--cov=app --cov-branch --cov-report=term-missing --cov-fail-under=95"
+
+[tool.coverage.run]
+source = ["app"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "S", "SIM", "C4", "RUF", "C901", "PLR0912"]
+ignore = ["B008"]  # FastAPI's Depends(...) default-argument pattern
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.pylint]
+max-branches = 10
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]  # Asserts are what tests are made of.
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+check_untyped_defs = true

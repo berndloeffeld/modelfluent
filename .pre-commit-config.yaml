@@ -1,0 +1,69 @@
+# Local guardrails that catch problems before CI does. Setup: README.md.
+# The type checks run on `git push`: they check the whole project, not just the changed files.
+default_stages: [pre-commit]
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      # Every change goes through a branch and a pull request.
+      - id: no-commit-to-branch
+        args: [--branch, main]
+      - id: check-merge-conflict
+      - id: check-yaml
+      - id: check-json
+        # tsconfig files may contain comments; tsc itself checks them.
+        exclude: ^frontend/tsconfig.*\.json$
+      - id: check-added-large-files
+        args: [--maxkb=1024]
+      - id: detect-private-key
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+
+  # Local hooks, so every tool runs in the version backend/requirements-dev.txt and
+  # frontend/package.json pin, with no second pin here to drift.
+  - repo: local
+    hooks:
+      - id: backend-ruff
+        name: ruff check --fix (backend)
+        entry: backend/.venv/bin/ruff check --fix
+        language: system
+        types_or: [python, pyi]
+        files: ^backend/
+      - id: backend-ruff-format
+        name: ruff format (backend)
+        entry: backend/.venv/bin/ruff format
+        language: system
+        types_or: [python, pyi]
+        files: ^backend/
+      - id: question-catalog
+        name: question catalog and curriculum
+        entry: bash -c 'cd backend && .venv/bin/pytest tests/test_catalog.py -q --no-cov'
+        language: system
+        files: ^(docs/curriculum\.md|backend/app/(content|data)/.*)$
+        pass_filenames: false
+      - id: frontend-eslint
+        name: eslint (frontend)
+        entry: npm --prefix frontend run lint
+        language: system
+        files: ^frontend/.*\.(ts|tsx|js)$
+        pass_filenames: false
+      - id: frontend-prettier
+        name: prettier --check (frontend)
+        entry: npm --prefix frontend run format:check
+        language: system
+        files: ^frontend/
+        pass_filenames: false
+      - id: backend-mypy
+        name: mypy (backend)
+        entry: bash -c 'cd backend && .venv/bin/mypy app tests'
+        language: system
+        files: ^backend/.*\.py$
+        pass_filenames: false
+        stages: [pre-push]
+      - id: frontend-tsc
+        name: tsc (frontend)
+        entry: npm --prefix frontend run typecheck
+        language: system
+        files: ^frontend/.*\.(ts|tsx|json)$
+        pass_filenames: false
+        stages: [pre-push]

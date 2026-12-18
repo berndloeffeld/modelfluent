@@ -1,1 +1,49 @@
-# modelfluent
+# ModelFluent
+
+A web app for learning how large language models work, for people who lead teams that build with them. Learners answer in their own words, reveal the model answer, grade themselves, and repeat until it sticks.
+
+**Status:** early development. The quality gates are in place; the app itself is not built yet. The planned content is in [docs/curriculum.md](docs/curriculum.md).
+
+## Layout
+
+| Path | Content |
+|---|---|
+| `backend/` | FastAPI (Python 3.12); the question catalog is `app/data/questions.yaml` |
+| `frontend/` | React, TypeScript, Vite |
+| `docs/curriculum.md` | Learning goals; every question belongs to one |
+
+## Setup
+
+Needs Python 3.12, Node 24 and [pre-commit](https://pre-commit.com).
+
+```bash
+(cd backend && python3.12 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt)
+(cd frontend && npm ci)
+pre-commit install --install-hooks -t pre-commit -t pre-push
+```
+
+Run it: `.venv/bin/uvicorn app.main:app --reload` in `backend/`, `npm run dev` in `frontend/`.
+
+## Quality gates
+
+| Gate | On commit | On push | CI |
+|---|---|---|---|
+| No commits to `main`, no private keys, no large files | ✓ | | |
+| Lint and format (ruff, ESLint with accessibility rules, Prettier) | ✓ | | ✓ |
+| Question catalog and curriculum | ✓ | | ✓ |
+| Types (mypy, tsc) | | ✓ | ✓ |
+| Tests with coverage (95 % lines; frontend branches 90 %) | | | ✓ |
+| Known vulnerabilities (pip-audit, npm audit) | | | ✓ |
+| Production build | | | ✓ |
+
+Dependabot proposes updates every Monday.
+
+## Dependencies
+
+Edit `backend/requirements*.in`, run `./scripts/lock_backend_requirements.sh`, and commit the `.in` and `.txt` files together.
+
+## Contact and licence
+
+Questions: [contact@modelfluent.com](mailto:contact@modelfluent.com). Security issues: [SECURITY.md](SECURITY.md).
+
+The code and content can be read here for reference only. All rights reserved, see [LICENSE](LICENSE).
