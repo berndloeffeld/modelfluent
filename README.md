@@ -2,7 +2,7 @@
 
 A web app for learning how large language models work, for engineering managers, product managers and other professionals and leaders who work with AI, not for software developers. Learners answer in their own words, reveal the model answer, grade themselves, and repeat until it sticks.
 
-**Status:** early development. The quality gates, a landing page and the database setup are in place; the app itself is not built yet. What comes next is in [docs/plan.md](docs/plan.md), the planned content in [docs/curriculum.md](docs/curriculum.md).
+**Status:** early development. The landing page is online, and the sign-in works for a closed beta; there is nothing to practise yet. What comes next is in [docs/plan.md](docs/plan.md), the planned content in [docs/curriculum.md](docs/curriculum.md).
 
 ## Layout
 
@@ -27,21 +27,37 @@ Needs Python 3.12, Node 24, Docker and [pre-commit](https://pre-commit.com).
 pre-commit install --install-hooks -t pre-commit -t pre-push
 ```
 
-Run it: `.venv/bin/uvicorn app.main:app --reload` in `backend/`, `npm run dev` in `frontend/`. After `npm run build` in `frontend/` and a restart, the backend serves the built page as well.
-
-As one image, the way it goes live: `docker build -t modelfluent . && docker run -p 10000:10000 modelfluent`, then open <http://localhost:10000>.
-
-## Database
-
-Only the migrations and their test use the database so far; the app runs without one. From `backend/`:
+Start the database and load the settings, once per terminal, in `backend/`:
 
 ```bash
 docker compose up -d --wait
-export DATABASE_URL=postgresql://modelfluent:modelfluent@localhost:5433/modelfluent
+[ -f .env ] || cp .env.example .env
+set -a; . ./.env; set +a
 .venv/bin/alembic upgrade head
 ```
 
-After a change in `app/models.py`: `.venv/bin/alembic revision --autogenerate --rev-id <next number> -m "<what changes>"`, then read and correct the generated file. The full `pytest` run needs `DATABASE_URL`. The migration test works in a database of its own and leaves yours alone. Without the variable it is skipped and the coverage limit is missed; `pytest --no-cov` still runs the rest.
+Run it: `.venv/bin/uvicorn app.main:app --reload` in `backend/`, `npm run dev` in `frontend/`. Sign in at <http://localhost:5173/app/> with the address in `.env`; the code appears in the log of the backend. After `npm run build` in `frontend/` and a restart, the backend serves the built page as well.
+
+As one image, the way it goes live: `docker build -t modelfluent . && docker run -p 10000:10000 modelfluent`, then open <http://localhost:10000>.
+
+## Settings
+
+Environment variables; [`.env.example`](backend/.env.example) has values for development.
+
+| Variable | Meaning |
+|---|---|
+| `DATABASE_URL` | Address of the Postgres database |
+| `SECRET_KEY` | Random, at least 32 characters: `openssl rand -hex 32` |
+| `ALLOWED_EMAILS` | Who can sign in, separated by commas. Empty: nobody |
+| `RESEND_API_KEY` | Key for sending the codes |
+| `EMAIL_FROM` | Sender of the codes, `ModelFluent <signin@modelfluent.com>` unless set |
+| `DEV_MODE` | `1` only in development: codes go to the log, and the session cookie works without HTTPS |
+
+The static pages work without any of them. In production, `alembic upgrade head` runs in the new image before it goes live.
+
+## Database
+
+After a change in `app/models.py`: `.venv/bin/alembic revision --autogenerate --rev-id <next number> -m "<what changes>"`, then read and correct the generated file. The full `pytest` run needs `DATABASE_URL`. The tests that use Postgres work in databases of their own and leave yours alone. Without the variable they are skipped and the coverage limit is missed; `pytest --no-cov` still runs the rest.
 
 ## Quality gates
 
@@ -55,7 +71,7 @@ After a change in `app/models.py`: `.venv/bin/alembic revision --autogenerate --
 | Tests with coverage (95 % lines; frontend branches 90 %) | | | ✓ |
 | Migrations run up and down on Postgres and match the models | | | ✓ |
 | Known vulnerabilities (pip-audit, npm audit) | | | ✓ |
-| Production build, and the image starts and serves the page | | | ✓ |
+| Production build, and the image migrates, starts and serves the pages | | | ✓ |
 
 Dependabot proposes updates every Monday.
 

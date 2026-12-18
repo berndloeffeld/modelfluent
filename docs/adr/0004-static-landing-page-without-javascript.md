@@ -1,6 +1,6 @@
 # 0004. Static landing page without JavaScript
 
-Status: Accepted
+Status: Accepted, amended by [ADR-0007](0007-app-page-from-the-same-build.md)
 
 ## Context
 
