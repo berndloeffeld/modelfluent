@@ -39,7 +39,8 @@ jobs:
       # hash-pinned, so nothing is resolved again.
       - run: pip-audit -r requirements-dev.txt --require-hashes --disable-pip
 
-  # Includes the question catalog checks (backend/tests/test_catalog.py).
+  # Includes the checks of the question catalog (backend/tests/test_catalog.py) and of the docs
+  # (backend/tests/test_docs.py).
   backend-test:
     runs-on: ubuntu-latest
     timeout-minutes: 10
