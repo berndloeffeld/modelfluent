@@ -24,7 +24,12 @@ export function PrivacyPage() {
           <p>
             The website is hosted by Render Services, Inc. (USA), which processes this data on our behalf. The server is
             in Frankfurt, Germany. Render delivers the pages through a worldwide network, so your data can also be
-            processed outside the EU. Logs are deleted after the retention period of the hosting plan.
+            processed outside the EU.
+          </p>
+          <p>
+            We forward server and access logs, which can contain your IP address, to Better Stack, Inc. (USA), which
+            stores them for a limited time on our behalf and checks whether the website is available. This helps us find
+            and fix faults.
           </p>
           <p>
             The legal basis is Art. 6 (1) (f) GDPR: our legitimate interest in running the website reliably and
@@ -33,24 +38,23 @@ export function PrivacyPage() {
         </LegalSection>
         <LegalSection title="Writing to us">
           <p>
-            If you write to us, for example to ask for a beta invite, we process your email address and what you write,
-            to answer you and, if you asked for it, to invite you to the beta. Our mailbox is hosted by IONOS SE
-            (Germany), which processes the messages on our behalf.
+            If you write to us, we process your email address and what you write, to answer you. Our mailbox is hosted
+            by IONOS SE (Germany), which processes the messages on our behalf.
           </p>
           <p>
-            The legal basis is Art. 6 (1) (b) GDPR for steps you ask us to take before using ModelFluent, and otherwise
-            Art. 6 (1) (f) GDPR: our legitimate interest in answering you. You do not have to give us this data, but
-            without it we cannot answer or invite you.
+            The legal basis is Art. 6 (1) (f) GDPR: our legitimate interest in answering you. You do not have to give us
+            this data, but without it we cannot answer.
           </p>
           <p>
-            We delete your message once your request is settled; a request for an invite, at the latest, when the beta
-            has ended. You can ask us to delete it earlier at any time. Legal duties to keep records stay unaffected.
+            We delete your message once your request is settled. You can ask us to delete it earlier at any time. Legal
+            duties to keep records stay unaffected.
           </p>
         </LegalSection>
         <LegalSection title="Transfers outside the EU">
           <p>
-            Where Render processes data in the USA, the transfer is based on an adequacy decision of the European
-            Commission (EU-US Data Privacy Framework) or on the EU standard contractual clauses (Art. 44 ff. GDPR).
+            Where Render or Better Stack process data in the USA, the transfer is based on an adequacy decision of the
+            European Commission (EU-US Data Privacy Framework) or on the EU standard contractual clauses (Art. 44 ff.
+            GDPR).
           </p>
         </LegalSection>
         <LegalSection title="Your rights">

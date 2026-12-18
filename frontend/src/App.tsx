@@ -1,8 +1,4 @@
-import { buttonClass } from './components/buttonStyles'
 import { PageLayout } from './components/PageLayout'
-import { CONTACT } from './site'
-
-const INVITE = `mailto:${CONTACT}?subject=ModelFluent%20beta`
 
 const STEPS = [
   { title: 'Answer', text: 'Write the answer in your own words. No multiple choice, no guessing.' },
@@ -35,9 +31,6 @@ export function App() {
             Understand how LLMs and AI agents work, what they can do and where they fail. For engineering managers,
             product managers and other professionals and leaders who work with AI. No code, no formulas.
           </p>
-          <a className={buttonClass('primary')} href={INVITE}>
-            Ask for a beta invite
-          </a>
         </div>
       </div>
       <div className="mx-auto flex max-w-5xl flex-col gap-16 px-6 py-16">

@@ -47,7 +47,7 @@ A single-page app: React and TypeScript, styled with Tailwind, built by Vite int
 | `frontend/scripts/prerender.js` | Last step of the build: writes every page as an HTML file and removes the script |
 | `frontend/public/` | Files served as they are: icon, link preview image, `robots.txt`, `sitemap.xml` |
 | `frontend/src/index.css` | The design tokens (colours, fonts, type sizes) and base styles; Tailwind's own colours and text sizes are switched off |
-| `frontend/src/components/` | Shared components and the styles of buttons and fields. The pages do not use `AnswerPanel`, `ProgressBar` and the field styles yet |
+| `frontend/src/components/` | Shared components and the styles of buttons and fields. The pages do not use `AnswerPanel`, `ProgressBar` and the styles of buttons and fields yet |
 
 ## Content
 
