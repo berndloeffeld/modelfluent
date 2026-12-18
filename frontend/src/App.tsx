@@ -20,7 +20,7 @@ const MODULES = [
   { title: 'Agentic coding in practice', text: 'Specifications, task size, tests and review' },
   { title: 'Evaluation, security, cost', text: 'Evals, prompt injection, privacy, cost and latency' },
   { title: 'Building products with LLMs', text: 'Choosing the use case, designing for uncertainty' },
-  { title: 'Leading the team', text: 'Ownership, measuring impact, rollout' },
+  { title: 'Organising the work', text: 'Ownership, measuring impact, rollout' },
 ]
 
 // The landing page. It is static: the build renders it to HTML and ships no JavaScript (ADR-0004).

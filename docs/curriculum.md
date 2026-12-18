@@ -178,7 +178,7 @@ Every goal completes the sentence "You can ...".
 - **8.3.3** roll out a model or prompt change safely
 - **8.3.4** judge dependence on one provider, and which safeguards are worth the effort
 
-## Module 9: Leading the team
+## Module 9: Organising the work
 
 ### 9.1 Roles and ownership
 - **9.1.1** make clear who is responsible for code that an agent wrote
