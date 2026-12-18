@@ -15,6 +15,9 @@ WORKDIR /app/backend
 COPY backend/requirements.txt ./
 RUN pip install --no-cache-dir --require-hashes -r requirements.txt
 COPY backend/app ./app
+# For `alembic upgrade head`, which runs before each deploy.
+COPY backend/pyproject.toml ./
+COPY backend/migrations ./migrations
 COPY --from=frontend /app/frontend/dist /app/frontend/dist
 RUN useradd --system app
 USER app

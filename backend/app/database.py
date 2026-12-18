@@ -1,9 +1,11 @@
-"""Where the database is, and the base class of all tables."""
+"""Where the database is, how to open a session on it, and the base class of all tables."""
 
 import os
+from collections.abc import Iterator
+from functools import lru_cache
 
-from sqlalchemy import URL, MetaData, make_url
-from sqlalchemy.orm import DeclarativeBase
+from sqlalchemy import URL, Engine, MetaData, create_engine, make_url
+from sqlalchemy.orm import DeclarativeBase, Session
 
 
 def database_url() -> URL:
@@ -17,6 +19,28 @@ def database_url() -> URL:
     if value.startswith("postgres://"):
         value = value.replace("postgres://", "postgresql://", 1)
     return make_url(value).set(drivername="postgresql+psycopg")
+
+
+@lru_cache(maxsize=1)
+def _engine(url: URL) -> Engine:
+    # Pre-ping replaces connections that the server has dropped. The timeouts keep a slow or missing
+    # database from holding requests.
+    return create_engine(
+        url,
+        pool_pre_ping=True,
+        pool_timeout=10,
+        connect_args={"connect_timeout": 5, "options": "-c statement_timeout=15000"},
+    )
+
+
+def open_session() -> Session:
+    # The engine is made on first use: the app starts, and serves its pages, without a database.
+    return Session(_engine(database_url()))
+
+
+def get_db() -> Iterator[Session]:
+    with open_session() as db:
+        yield db
 
 
 class Base(DeclarativeBase):
