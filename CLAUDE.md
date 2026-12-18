@@ -6,7 +6,7 @@ English web app for learning how LLMs work.
 
 - **Language:** everything in the product and the repo is English: UI, questions, AI feedback, emails, error messages, code, docs. Talk to the owner in German.
 - **Branches:** never commit to `main`. Every change is a branch and a pull request, squash-merged once CI is green.
-- **This repo is public.** Never commit secrets, personal data, or details of the hosting and database setup.
+- **This repo is public.** Never commit secrets, personal data (except the operator's name and address for the imprint), or details of the hosting and database setup.
 - **Questions** live only in `backend/app/data/questions.yaml`. The rules are in `backend/app/content/catalog.py`. An id is permanent: never change or reuse one, because learning progress hangs on it. Use your own wording and a free source you have actually read; `checked` is the date you read it.
 - **Curriculum:** every question names a goal in `docs/curriculum.md`. Change the summary line there together with the goals; a test compares them.
 - **Architecture:** `docs/ARCHITECTURE.md` describes what exists. Update it in the pull request that adds, moves or removes a part; don't describe plans there.

@@ -35,17 +35,20 @@ One FastAPI application, Python 3.12. The `Dockerfile` in the root builds the fr
 
 ## Frontend
 
-A single-page app: React and TypeScript, styled with Tailwind, built by Vite into static files. So far it is only the landing page, which the build renders to plain HTML without JavaScript ([ADR-0004](adr/0004-static-landing-page-without-javascript.md)). The fonts are part of the build, so the page loads nothing from third parties. The design rules are in the [plan](plan.md#design).
+A single-page app: React and TypeScript, styled with Tailwind, built by Vite into static files. So far there are only the landing page, the imprint and the privacy notice, which the build renders to plain HTML without JavaScript ([ADR-0004](adr/0004-static-landing-page-without-javascript.md)). The fonts are part of the build, so the page loads nothing from third parties. The design rules are in the [plan](plan.md#design).
 
 | Path | Responsibility |
 |---|---|
 | `frontend/src/main.tsx` | Entry point: loads the fonts and styles, mounts the app. In the production build only the fonts and styles remain |
-| `frontend/src/App.tsx` | The only page: the landing page |
-| `frontend/index.html` | Title, description and link preview for search engines and social networks |
-| `frontend/scripts/prerender.js` | Last step of the build: renders the landing page into the HTML and removes the script |
+| `frontend/src/pages.ts` | The list of all pages |
+| `frontend/src/App.tsx` | The landing page |
+| `frontend/src/ImprintPage.tsx`, `frontend/src/PrivacyPage.tsx` | The legal pages |
+| `frontend/src/site.ts` | Contact address and operator |
+| `frontend/index.html` | Title, description and link preview of the landing page |
+| `frontend/scripts/prerender.js` | Last step of the build: writes every page as an HTML file and removes the script |
 | `frontend/public/` | Files served as they are: icon, link preview image, `robots.txt`, `sitemap.xml` |
 | `frontend/src/index.css` | The design tokens (colours, fonts, type sizes) and base styles; Tailwind's own colours and text sizes are switched off |
-| `frontend/src/components/` | Shared components and the styles of buttons and fields. The landing page uses only `Logo` and the button styles so far |
+| `frontend/src/components/` | Shared components and the styles of buttons and fields. The pages do not use `AnswerPanel`, `ProgressBar` and the styles of buttons and fields yet |
 
 ## Content
 

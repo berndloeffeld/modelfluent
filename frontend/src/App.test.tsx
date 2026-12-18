@@ -12,10 +12,7 @@ test('shows the product name and what it is for', () => {
 
 test('leads to the contact address', () => {
   render(<App />)
-  expect(screen.getByRole('link', { name: 'Ask for a beta invite' })).toHaveAttribute(
-    'href',
-    'mailto:contact@modelfluent.com?subject=ModelFluent%20beta',
-  )
+  expect(screen.getByRole('link', { name: 'Contact' })).toHaveAttribute('href', 'mailto:contact@modelfluent.com')
 })
 
 test('lists the modules of the curriculum', () => {
