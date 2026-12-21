@@ -6,7 +6,9 @@ WORKDIR /app/frontend
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci
 COPY frontend/ ./
-RUN npm run build
+# Not a secret: it is in the HTML of every page it counts (ADR-0008). Empty: no visitor statistics.
+ARG UMAMI_WEBSITE_ID=""
+RUN UMAMI_WEBSITE_ID="$UMAMI_WEBSITE_ID" npm run build
 
 # Same version as .python-version.
 FROM python:3.12.16-slim

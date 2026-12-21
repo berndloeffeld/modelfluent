@@ -10,7 +10,7 @@ export function PrivacyPage() {
       <PageBand
         label="Legal"
         title="Privacy"
-        intro="There is no analytics, and nothing is loaded from third parties. Only signing in sets a cookie."
+        intro="We count visits without cookies and without following anyone across days. Only signing in sets a cookie."
       />
       <LegalText>
         <LegalSection title="Who is responsible">
@@ -34,6 +34,28 @@ export function PrivacyPage() {
           <p>
             The legal basis is Art. 6 (1) (f) GDPR: our legitimate interest in running the website reliably and
             securely.
+          </p>
+        </LegalSection>
+        <LegalSection title="Visitor statistics">
+          <p>
+            To see how often our public pages are read and where visitors come from, we use Umami Cloud by Umami
+            Software, Inc. (USA), which processes the data on our behalf. The part behind the sign-in, including the
+            sign-in page, does not use it.
+          </p>
+          <p>
+            When you open a public page, your browser loads a script from Umami and sends it the address and title of
+            the page, the page you came from, your browser type, language and screen size, and your IP address. Umami
+            derives your approximate location from the IP address and does not store the address in the statistics.
+            Umami and its service providers may also record it in their operating and security logs.
+          </p>
+          <p>
+            Umami sets no cookie. To tell visits apart, it calculates an identifier from the IP address, the browser
+            type and a value that changes every day, so the statistics do not recognise you on another day. The
+            statistics are deleted under the retention period of our Umami plan, currently after 6 months.
+          </p>
+          <p>
+            The legal basis is Art. 6 (1) (f) GDPR: our legitimate interest in learning which pages are useful. If your
+            browser sends the “Do Not Track” signal, your visit is not counted.
           </p>
         </LegalSection>
         <LegalSection title="Writing to us">
@@ -72,9 +94,9 @@ export function PrivacyPage() {
         </LegalSection>
         <LegalSection title="Transfers outside the EU">
           <p>
-            Where Render, Better Stack or Resend process data in the USA, the transfer is based on an adequacy decision
-            of the European Commission (EU-US Data Privacy Framework) or on the EU standard contractual clauses (Art. 44
-            ff. GDPR).
+            Where Render, Better Stack, Resend or Umami process data in the USA, the transfer is based on an adequacy
+            decision of the European Commission (EU-US Data Privacy Framework) or on the EU standard contractual clauses
+            (Art. 44 ff. GDPR).
           </p>
         </LegalSection>
         <LegalSection title="Your rights">
@@ -93,7 +115,7 @@ export function PrivacyPage() {
             of Information, Alt-Moabit 59–61, 10555 Berlin, Germany.
           </p>
         </LegalSection>
-        <p className="text-small text-muted">As of 18 December 2026</p>
+        <p className="text-small text-muted">As of 21 December 2026</p>
       </LegalText>
     </PageLayout>
   )

@@ -137,12 +137,15 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - run: docker build -t modelfluent .
+      - run: docker build -t modelfluent --build-arg UMAMI_WEBSITE_ID=00000000-0000-4000-8000-000000000000 .
       - run: docker run -d --name app --network host -e PORT=8000 -e DATABASE_URL -e SECRET_KEY modelfluent
       - run: curl -fsS --retry 10 --retry-delay 1 --retry-all-errors http://localhost:8000/health
       - run: curl -fsS http://localhost:8000/ | grep -q '<h1'
       - run: curl -fsS http://localhost:8000/imprint/ | grep -q 'Bernd Löffeld'
       - run: curl -fsS http://localhost:8000/app/ | grep -q '<script type="module"'
+      # Visitor statistics are on the static pages and never on the app page (ADR-0008).
+      - run: curl -fsS http://localhost:8000/ | grep -q 'data-website-id="00000000-0000-4000-8000-000000000000"'
+      - run: test "$(curl -fsS http://localhost:8000/app/ | grep -c umami)" = 0
       # 401 and not 500: the settings are read, and the start has created the tables.
       - run: test "$(curl -sS -o /dev/null -w '%{http_code}' http://localhost:8000/api/auth/me)" = 401
       - if: failure()

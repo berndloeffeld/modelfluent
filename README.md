@@ -51,6 +51,7 @@ Environment variables; [`.env.example`](backend/.env.example) has values for dev
 | `ALLOWED_EMAILS` | Who can sign in, separated by commas, in any spelling of the address. Empty: nobody |
 | `RESEND_API_KEY` | Key for sending the codes |
 | `EMAIL_FROM` | Sender of the codes, `ModelFluent <signin@modelfluent.com>` unless set |
+| `UMAMI_WEBSITE_ID` | Website id from Umami, for visitor statistics on the static pages. Read when the frontend is built, in Docker as a build argument. Empty: no statistics |
 | `DEV_MODE` | `1` only in development: codes go to the log, and the session cookie works without HTTPS |
 
 The static pages work without any of them. With a `DATABASE_URL`, the image runs the migrations each time it starts, and does not start if they fail.

@@ -2,7 +2,7 @@
 
 What exists today: the parts of the system, how they fit together, and where each responsibility lives. Why it is built this way is in the [ADRs](adr/README.md), what comes next in the [plan](plan.md). A part is added here in the pull request that builds it, not before.
 
-> **State (2026-12-18): sign-in only.** The backend serves the static pages and the app page at `/app/`, where an address on the list can sign in and out. There is nothing to practise yet. Frontend and backend ship as one image. The only external service is Resend, for the emails with the codes.
+> **State (2026-12-21): sign-in only.** The backend serves the static pages and the app page at `/app/`, where an address on the list can sign in and out. There is nothing to practise yet. Frontend and backend ship as one image. The external services are Resend, for the emails with the codes, and Umami Cloud, for visitor statistics on the static pages.
 
 ## Overview
 
@@ -14,6 +14,7 @@ graph LR
     Catalog[/questions.yaml/]
     DB[(Postgres)]
     Resend[Resend<br/>emails]
+    Umami[Umami Cloud<br/>visitor statistics]
 
     Learner --> Frontend
     Backend -- serves --> Frontend
@@ -21,6 +22,7 @@ graph LR
     Backend -. reads .-> Catalog
     Backend --> DB
     Backend --> Resend
+    Frontend -- "static pages only" --> Umami
 ```
 
 Solid lines work today. The dotted line is decided ([ADR-0003](adr/0003-question-catalog-in-the-repository.md)) but not built.
@@ -42,7 +44,7 @@ One FastAPI application, Python 3.12. The `Dockerfile` in the root builds the fr
 
 ## Frontend
 
-A single-page app: React and TypeScript, styled with Tailwind, built by Vite into static files. The landing page, the imprint and the privacy notice are rendered to plain HTML without JavaScript during the build ([ADR-0004](adr/0004-static-landing-page-without-javascript.md)); the app page at `/app/` runs in the browser ([ADR-0007](adr/0007-app-page-from-the-same-build.md)). The fonts are part of the build, so the page loads nothing from third parties. The design rules are in the [plan](plan.md#design).
+A single-page app: React and TypeScript, styled with Tailwind, built by Vite into static files. The landing page, the imprint and the privacy notice are rendered to plain HTML without the app's JavaScript during the build ([ADR-0004](adr/0004-static-landing-page-without-javascript.md)); the app page at `/app/` runs in the browser ([ADR-0007](adr/0007-app-page-from-the-same-build.md)). The fonts are part of the build, so the only thing a page loads from a third party is Umami's script, on the static pages of a build with a website id ([ADR-0008](adr/0008-umami-cloud-for-visitor-statistics.md)). The design rules are in the [plan](plan.md#design).
 
 | Path | Responsibility |
 |---|---|
@@ -54,7 +56,7 @@ A single-page app: React and TypeScript, styled with Tailwind, built by Vite int
 | `frontend/src/ImprintPage.tsx`, `frontend/src/PrivacyPage.tsx` | The legal pages |
 | `frontend/src/site.ts` | Contact address and operator |
 | `frontend/index.html` | Title, description and link preview of the landing page |
-| `frontend/scripts/prerender.js` | Last step of the build: writes every page as an HTML file, the static ones without the script |
+| `frontend/scripts/prerender.js` | Last step of the build: writes every page as an HTML file, the static ones without the script of the app and, if configured, with Umami's |
 | `frontend/public/` | Files served as they are: icon, link preview image, `robots.txt`, `sitemap.xml` |
 | `frontend/src/index.css` | The design tokens (colours, fonts, type sizes) and base styles; Tailwind's own colours and text sizes are switched off |
 | `frontend/src/components/` | Shared components and the styles of buttons and fields. The pages do not use `AnswerPanel` and `ProgressBar` yet |
