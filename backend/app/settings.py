@@ -18,8 +18,17 @@ class Settings:
 
 
 def normalize_email(email: str) -> str:
-    """One form per address, so that upper case does not make a second account."""
-    return email.strip().lower()
+    """One form per mailbox, so that another spelling does not make a second account.
+
+    Google ignores dots and everything after a plus sign, and delivers googlemail.com to gmail.com.
+    Other providers may treat such addresses as different mailboxes, so theirs only become lower case.
+    """
+    email = email.strip().lower()
+    name, _, domain = email.rpartition("@")
+    if domain not in {"gmail.com", "googlemail.com"}:
+        return email
+    name = name.partition("+")[0].replace(".", "")
+    return f"{name}@gmail.com" if name else email
 
 
 def get_settings() -> Settings:

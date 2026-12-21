@@ -36,7 +36,7 @@ One FastAPI application, Python 3.12. The `Dockerfile` in the root builds the fr
 | `backend/app/auth/` | Sign-in: `routes.py` (the routes under `/api/auth`), `codes.py` (issuing and checking codes), `email.py` (sending them), `sessions.py` (the cookie, and `CurrentUser` for every route that needs an account) |
 | `backend/app/database.py` | Reads the database address from `DATABASE_URL` and opens sessions on it; base class of all tables |
 | `backend/app/models.py` | The tables: accounts, sign-in codes and sessions |
-| `backend/migrations/` | Alembic migrations, one file per change of the tables. Part of the image, run before each deploy |
+| `backend/migrations/` | Alembic migrations, one file per change of the tables. Part of the image, which runs them each time it starts |
 | `backend/app/content/` | Format and rules of the question catalog, and the function that loads and validates it. Only the tests call it so far |
 | `backend/app/data/` | The question catalog itself, `questions.yaml` |
 
