@@ -53,7 +53,7 @@ Environment variables; [`.env.example`](backend/.env.example) has values for dev
 | `EMAIL_FROM` | Sender of the codes, `ModelFluent <signin@modelfluent.com>` unless set |
 | `DEV_MODE` | `1` only in development: codes go to the log, and the session cookie works without HTTPS |
 
-The static pages work without any of them. In production, `alembic upgrade head` runs in the new image before it goes live.
+The static pages work without any of them. With a `DATABASE_URL`, the image runs the migrations each time it starts, and does not start if they fail.
 
 ## Database
 
