@@ -1,6 +1,6 @@
 # ModelFluent curriculum
 
-Status: draft for review. No questions written yet.
+Status: draft for review. Questions exist for 1.1.1 and 1.1.2.
 
 **Learner:** a professional or leader, typically an engineering manager or product manager, not a software developer; uses chatbots a lot, knows some background from news and short videos. More in the [personas](personas.md).
 **Aim:** understand how LLMs work and what follows for teams that use them, including for agentic coding: make decisions, spot risks, and check claims, both when the team builds with LLMs and when an LLM is part of the product.
@@ -238,6 +238,10 @@ Free to read online, except where noted. Every question links to its source and 
 | 1 | [Large Language Models explained briefly](https://www.youtube.com/watch?v=LPZh9BOjkQs) (video) |
 | 1 | [The Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/) |
 | 1 | [How Transformer LLMs Work](https://www.deeplearning.ai/short-courses/how-transformer-llms-work/) (course; check whether it is still free) |
+| 1 | [Hugging Face LLM Course: Tokenizers](https://huggingface.co/learn/llm-course/en/chapter2/4) |
+| 1 | [Large Language Models Lack Understanding of Character Composition of Words](https://arxiv.org/abs/2405.11357) |
+| 1 | [OpenAI: Understanding and counting tokens](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them) |
+| 1 | [OpenAI: Latency optimization](https://developers.openai.com/api/docs/guides/latency-optimization) |
 | 1, 2, 3 | [Deep Dive into LLMs like ChatGPT](https://www.youtube.com/watch?v=7xTGNNLPyMI) (video) |
 | 4, 7, 8 | [What We've Learned From A Year of Building with LLMs](https://applied-llms.org/) |
 | 5 | [Agents](https://huyenchip.com/2025/01/07/agents.html) |
