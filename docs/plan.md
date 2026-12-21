@@ -6,7 +6,7 @@ Items marked *(proposed)* are not decided yet.
 
 ## Goal
 
-A web app in English, for professionals and leaders who work with large language models, above all engineering managers and product managers. It is not made for software developers. Learners answer in their own words, reveal the model answer, grade themselves, and repeat until it sticks.
+A web app in English, for professionals and leaders who work with large language models, above all engineering managers and product managers. It is not made for software developers. The [personas](personas.md) describe them in more detail. Learners answer in their own words, reveal the model answer, grade themselves, and repeat until it sticks.
 
 ## Who can do what
 
@@ -18,7 +18,7 @@ A web app in English, for professionals and leaders who work with large language
 
 ## Learning
 
-- **Content:** 300 questions in 9 modules and 30 units, plus 7 cases and a checkpoint.
+- **Content:** 312 questions in 9 modules and 31 units, plus 7 cases and a checkpoint.
 - **Grading:** Correct, Partly correct or Incorrect, always decided by the learner.
 - **Learned:** a question counts as learned once correct answers, spread over days, show that it is remembered. When it fades, it comes back.
 - **Next unit:** opens when every question of the unit was answered correctly once *(proposed)*.
@@ -85,5 +85,5 @@ Step 1 comes as four pull requests: the database setup with the accounts table a
 
 1. Are the items marked *(proposed)* right?
 2. Should the pilot also include the unit "Choosing the use case" (12 questions)?
-3. Which free sources cover training bias, benchmarks, and privacy and law?
+3. Which free sources cover training bias, benchmarks, working with generated documents, and privacy and law?
 4. Should cases get an AI check, and at what price?

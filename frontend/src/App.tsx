@@ -51,7 +51,9 @@ export function App() {
           <h2 id="curriculum" className="text-section">
             What you will learn
           </h2>
-          <p className="mt-2 text-muted">300 questions are planned, in nine modules that build on each other.</p>
+          <p className="mt-2 text-muted">
+            More than 300 questions are planned, in nine modules that build on each other.
+          </p>
           <ol className="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
             {MODULES.map(({ title, text }, index) => (
               <li key={title} className="border-t border-line pt-4">
