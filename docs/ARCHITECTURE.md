@@ -53,6 +53,7 @@ A single-page app: React and TypeScript, styled with Tailwind, built by Vite int
 | `frontend/src/LearningMethodPage.tsx` | Explains to learners and search engines how questions are repeated and count as learned |
 | `frontend/src/LearnerApp.tsx`, `frontend/src/SignIn.tsx` | Decides whether the learner is signed in, and the sign-in itself |
 | `frontend/src/Learn.tsx`, `frontend/src/PracticeRound.tsx` | The learner's start page with the progress, and a round of questions |
+| `frontend/src/useHasKeyboard.ts` | Whether to offer keyboard shortcuts: not on touch devices |
 | `frontend/src/api.ts` | All calls to the backend |
 | `frontend/src/ImprintPage.tsx`, `frontend/src/PrivacyPage.tsx` | The legal pages |
 | `frontend/src/site.ts` | Contact address and operator |
