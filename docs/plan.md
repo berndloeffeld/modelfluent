@@ -46,6 +46,10 @@ A web app in English, for professionals and leaders who work with large language
 - Serif headings, sans-serif text. Both fonts are served by the app itself, not by a third party.
 - At most one orange button per view. The three grades look alike, so that the design does not push an answer.
 
+## Visitor statistics
+
+- Umami Cloud counts visits to the public pages, without cookies and without a consent banner. Nothing behind the sign-in is measured. The reasons are in [ADR-0008](adr/0008-umami-cloud-for-visitor-statistics.md).
+
 ## Technology
 
 The reasons are in [ADR-0002](adr/0002-one-backend-one-frontend.md) and [ADR-0005](adr/0005-backend-serves-the-frontend.md), what exists today in [ARCHITECTURE.md](ARCHITECTURE.md).
