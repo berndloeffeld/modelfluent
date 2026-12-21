@@ -129,3 +129,328 @@ questions:
       title: "OpenAI: Understanding and counting tokens"
       url: https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them
       checked: 2026-12-21
+
+  - id: q007
+    goal: 1.1.3
+    depth: explain
+    question: What is an embedding, and how can a list of numbers express that two texts mean something similar?
+    points:
+      - An embedding is a list of numbers that stands for a piece of content, such as a word, a sentence or a document.
+      - "You can picture the numbers as coordinates: every text gets a place on a map of meaning."
+      - Texts with similar meaning lie close together, unrelated ones far apart.
+      - >-
+        The distance can be calculated, so software can compare meaning without the same words having to appear.
+    background: >-
+      A map of food makes the idea clear. One direction could stand for "like a sandwich", another for "sweet". A hot
+      dog and a shawarma end up close together, an apple strudel far away. Real embeddings have hundreds or thousands
+      of directions, and most of them have no meaning that people could name. Nobody places the texts by hand: a model
+      learns the positions during training.
+    source:
+      title: "Google Machine Learning Crash Course: Embedding space"
+      url: https://developers.google.com/machine-learning/crash-course/embeddings/embedding-space
+      checked: 2026-12-21
+
+  - id: q008
+    goal: 1.1.3
+    depth: connect
+    question: >-
+      In "The bank raised its fees" and "We sat on the bank of the river", the word "bank" is the same. How can a
+      language model still tell the two meanings apart?
+    points:
+      - "One fixed embedding per word would not be enough: it would mix both meanings in a single place."
+      - Language models therefore adjust the embedding to the surrounding words.
+      - Next to "fees", "bank" moves towards money; next to "river", towards the shore.
+      - >-
+        So the more useful context a prompt contains, the less the model has to guess which meaning you intend.
+    background: >-
+      Older methods gave every word exactly one place on the map. A word like "post" ended up somewhere between mail,
+      pillar and job. Modern models start with one embedding per token and then work the context into it, step by step.
+      The same happens with your company's terms: if "pipeline" means sales deals to you and software builds to someone
+      else, one additional sentence in the prompt settles it.
+    source:
+      title: "Google Machine Learning Crash Course: Obtaining embeddings"
+      url: https://developers.google.com/machine-learning/crash-course/embeddings/obtaining-embeddings
+      checked: 2026-12-21
+
+  - id: q009
+    goal: 1.1.3
+    depth: decide
+    question: >-
+      Your company's new search finds documents by meaning, using embeddings. Employees love it: "days off" also finds
+      the vacation policy. But whoever searches for invoice 20871 often gets other invoices. Is the search broken, and
+      what do you ask the team to do?
+    points:
+      - "It is not broken: it looks for similar meaning, and to it, one invoice is much like another."
+      - For a number, similar is not good enough. Only the exact match is right.
+      - Ask the team to add an ordinary word search, which looks for exactly what was typed.
+      - Keep the search by meaning for questions in everyday language.
+      - Have both tested with searches that employees really make.
+    background: >-
+      The two kinds of search complement each other. Word search finds "20871" reliably, but misses the vacation policy
+      if someone types "days off". Search by meaning does the opposite. Many systems run both and combine the results.
+      The same problem can appear with names, contract numbers and product codes, so ask about it whenever someone shows
+      you a search "that understands what you mean".
+    source:
+      title: "Anthropic: Contextual Retrieval"
+      url: https://www.anthropic.com/research/contextual-retrieval
+      checked: 2026-12-21
+
+  - id: q010
+    goal: 1.2.1
+    depth: explain
+    question: A chatbot writes you a complete email. What does the model do, step by step, to produce it?
+    points:
+      - It reads all the text so far and calculates how likely each possible next token is.
+      - One token is chosen and added to the text.
+      - Then the same happens again, now including the token just added.
+      - This repeats until the model signals that the answer is finished.
+    background: >-
+      Your question is part of a longer text that reads like a conversation between a user and an assistant. The model
+      continues this text with what the assistant would say next. That is why you often see answers appear bit by bit:
+      you are watching the text being generated.
+    source:
+      title: "3Blue1Brown: Large Language Models explained briefly"
+      url: https://www.3blue1brown.com/lessons/mini-llm/
+      checked: 2026-12-21
+
+  - id: q011
+    goal: 1.2.1
+    depth: connect
+    question: >-
+      "It only predicts the next word, so it can't do more than the autocomplete on my phone." What is right about
+      this, and what is wrong?
+    points:
+      - "Right: the text is produced one token at a time, by prediction."
+      - "Wrong: a simple task does not mean simple abilities."
+      - To predict well, a model has to pick up a lot about grammar, facts, style and how arguments work.
+      - Phone autocomplete typically uses far less context and a far smaller model.
+    background: >-
+      Imagine a crime novel that ends with "The murderer is". Guessing the next word well takes more than grammar: you
+      have to have followed the plot. Researchers have also found signs that a model chose a rhyme before writing the
+      line that leads to it. So one token at a time does not have to mean without any plan. It does not mean that the
+      model understands like a person either.
+    source:
+      title: "Anthropic: Tracing the thoughts of a large language model"
+      url: https://www.anthropic.com/research/tracing-thoughts-language-model
+      checked: 2026-12-21
+
+  - id: q012
+    goal: 1.2.1
+    depth: decide
+    question: >-
+      A colleague always prompts: "First line: yes or no. Then give your reasons." They use the answers to prepare
+      decisions. What is the risk, and what would you change?
+    points:
+      - The text is written in order, so the "yes" or "no" stands before any reason is written down.
+      - The reasons that follow may simply justify that first line.
+      - "Better: ask for the arguments for and against first, and for the recommendation at the end."
+      - "Well-argued reasons are still no proof: check the facts, and decide yourself."
+    background: >-
+      Each new token builds on everything already written, including a hasty "yes". Some models reason before they show
+      an answer, which reduces the problem. Even so, a neat explanation does not show how the model really reached its
+      answer. If you want the recommendation on top for your readers, let the model move it there in a second step.
+    source:
+      title: "3Blue1Brown: Large Language Models explained briefly"
+      url: https://www.3blue1brown.com/lessons/mini-llm/
+      checked: 2026-12-21
+
+  - id: q013
+    goal: 1.2.2
+    depth: explain
+    question: >-
+      "The sofa did not fit through the door because it was too wide." You know at once that "it" is the sofa. What
+      does attention do in a language model to work this out?
+    points:
+      - Attention lets each token take in information from other tokens in the text.
+      - For every token, the model calculates how relevant the others are to it.
+      - "Relevant ones have a strong influence, others hardly any: here, \"sofa\" matters most for \"it\"."
+      - What counts as relevant is learned in training, not written down as rules.
+    background: >-
+      Change one word, "too narrow" instead of "too wide", and "it" is suddenly the door. A fixed rule such as "it
+      means the last thing mentioned" would fail in one of the two cases. A model does many such comparisons side by
+      side and repeats them in many layers.
+    source:
+      title: "Google Machine Learning Crash Course: What's a large language model?"
+      url: https://developers.google.com/machine-learning/crash-course/llm/transformers
+      checked: 2026-12-21
+
+  - id: q014
+    goal: 1.2.2
+    depth: connect
+    question: >-
+      At the start of a long prompt you write that the text is for children. Pages later, the model still uses simple
+      words. How is that possible, and why can you not rely on it?
+    points:
+      - For every new token, attention can draw on the whole context, not only on the last few sentences.
+      - So a remark at the start can still influence a word much later.
+      - But it competes with everything else in the context, and its influence can be too weak.
+      - For requirements that matter, repeat them close to the task and check the result.
+    background: >-
+      Distance is not a fixed barrier, as it was for many older models that lost the beginning of a long text. But
+      attention is a weighting, not a checklist: nothing guarantees that every instruction is followed. The more text
+      and the more contradictions you add, the harder it gets.
+    source:
+      title: "3Blue1Brown: Attention in transformers, step-by-step"
+      url: https://www.3blue1brown.com/lessons/attention/
+      checked: 2026-12-21
+
+  - id: q015
+    goal: 1.2.2
+    depth: decide
+    question: >-
+      You paste a long email thread and ask for a project summary. The launch was first planned for May, then moved to
+      July. The summary says May. What do you change before you try again?
+    points:
+      - Both dates are in the context, and nothing clearly tells the model which one counts.
+      - >-
+        Remove outdated emails, or say plainly: "The launch is in July. Earlier dates no longer apply."
+      - Ask the model to point out contradictions instead of silently choosing one.
+      - Check dates and figures in the new summary against the thread.
+    background: >-
+      Attention weighs what is in the text, but it does not know what was agreed in your company. People notice the
+      order of emails and remember the meeting where the date moved. The model has only the text. Tidying the input
+      often helps more than asking again.
+    source:
+      title: "Google Machine Learning Crash Course: What's a large language model?"
+      url: https://developers.google.com/machine-learning/crash-course/llm/transformers
+      checked: 2026-12-21
+
+  - id: q016
+    goal: 1.2.3
+    depth: explain
+    question: >-
+      No programmer ever wrote grammar rules into a language model, yet it writes correct sentences. Where in the model
+      is this ability, and how did it get there?
+    points:
+      - "It is in the parameters: a huge number of values inside the model, often billions."
+      - Together, they determine which next token the model considers likely for a given text.
+      - >-
+        They start out random and are adjusted in training, in many tiny steps, so that the model predicts its training
+        texts better.
+      - >-
+        Nobody sets them by hand, and there is usually no single parameter you could point to as "the grammar rule".
+    background: >-
+      Picture a machine with billions of dials. At first they are set at random, and the machine produces gibberish.
+      Training turns them a tiny bit, again and again, until sensible text comes out. People design the machine and the
+      training, but not the position of each dial. That is why even the developers often cannot say exactly why a model
+      gave a certain answer. Parameters are also called weights, and when a model is described as "70B", that means 70
+      billion of them.
+    source:
+      title: "3Blue1Brown: Large Language Models explained briefly"
+      url: https://www.3blue1brown.com/lessons/mini-llm/
+      checked: 2026-12-21
+
+  - id: q017
+    goal: 1.2.3
+    depth: connect
+    question: >-
+      In 2022, a model with 70 billion parameters beat one with 280 billion in most tests, although training both took
+      about the same computing power. How can the smaller model be better, and what does size still tell you?
+    points:
+      - "Size is only one ingredient: the amount and quality of the training data and the training method count too."
+      - The smaller model had been trained on about four times as much text.
+      - With otherwise similar training, larger models do tend to be more capable.
+      - >-
+        Size also says something about running costs: more parameters generally need more memory and computing power.
+    background: >-
+      The two models were Chinchilla and Gopher, both from DeepMind. The researchers concluded that many large models of
+      the time had seen too little text for their size. For you, this means that a parameter count compares models only
+      roughly, especially across providers and years. Many providers do not publish the number at all.
+    source:
+      title: "Hoffmann et al.: Training Compute-Optimal Large Language Models"
+      url: https://arxiv.org/abs/2203.15556
+      checked: 2026-12-21
+
+  - id: q018
+    goal: 1.2.3
+    depth: decide
+    question: >-
+      Your product sorts incoming support requests into eight categories, thousands of times a day. A colleague wants
+      the largest model available, "to be on the safe side". How do you decide?
+    points:
+      - Large models are often more capable, but this narrow task may not need that.
+      - A larger model usually costs more and answers more slowly, and here that adds up with every request.
+      - Test a small and a large model on the same real requests, sorted correctly by people beforehand.
+      - Take the smallest model that is good enough, and look closely at the mistakes that would hurt.
+    background: >-
+      "Good enough" should be agreed before the test, for example how many urgent requests may end up in the wrong
+      category. If the small model falls short, you do not have to switch completely: it can handle the clear cases,
+      and a larger model or a person takes the unclear ones. Being on the safe side comes from testing, not from size.
+    source:
+      title: "Google Machine Learning Crash Course: Fine-tuning, distillation, and prompt engineering"
+      url: https://developers.google.com/machine-learning/crash-course/llm/tuning
+      checked: 2026-12-21
+
+  - id: q019
+    goal: 1.2.4
+    depth: explain
+    question: >-
+      You ask a database and a language model the same question: "In what year was the bakery Miller & Sons founded?"
+      The bakery is not in the database, and it never appeared in the model's training texts. What happens in each
+      case, and why?
+    points:
+      - The database searches its entries, finds none and returns nothing.
+      - >-
+        The model has no entries to search: training left it with learned patterns in its parameters, not a collection
+        of texts.
+      - It generates an answer token by token, and a plausible year may come out, although it is made up.
+      - >-
+        It may also say that it does not know, but that is learned behaviour too, not the result of a search, so you
+        cannot rely on it.
+    background: >-
+      The model has seen many sentences like "The bakery was founded in 1924", so it knows what an answer should look
+      like, even without knowing this bakery. Researchers at Anthropic looked inside one of their models and found that
+      it declines by default when it does not know a name. If a name merely seems familiar, this brake can fail, and
+      the model invents something. It is different when a chatbot searches the web or your documents first: then it has
+      real texts to work with, and you can check them.
+    source:
+      title: "Anthropic: Tracing the thoughts of a large language model"
+      url: https://www.anthropic.com/research/tracing-thoughts-language-model
+      checked: 2026-12-21
+
+  - id: q020
+    goal: 1.2.4
+    depth: connect
+    question: >-
+      A model can recite a famous speech word for word. Does that prove that its training texts are stored inside after
+      all?
+    points:
+      - It proves that models can memorise some passages, but not that they hold a searchable copy of everything.
+      - Texts that appear many times in the training data are especially likely to be memorised.
+      - Most texts leave only traces in the parameters and cannot be recalled word for word.
+      - >-
+        The risk is still real: private or copyrighted passages can come out too, sometimes even if they appeared only
+        once.
+    background: >-
+      Even a recited text is generated token by token; the learned probabilities just point very strongly to the
+      original wording. That is why a quote can be perfect for a while and then drift into invented words. In one
+      study, researchers got an older model, GPT-2, to reproduce hundreds of passages from its training data, including
+      names and phone numbers.
+    source:
+      title: "Carlini et al.: Quantifying Memorization Across Neural Language Models"
+      url: https://arxiv.org/abs/2202.07646
+      checked: 2026-12-21
+
+  - id: q021
+    goal: 1.2.4
+    depth: decide
+    question: >-
+      Your team trained a model further on old customer emails. Now a customer demands that their data be deleted. A
+      colleague says: "Then we just delete their emails from the model." Why does that not work, and what do you do?
+    points:
+      - >-
+        There is no entry in the model to delete: whatever it learned from the emails is spread across its parameters.
+      - Delete the emails where they are stored, including in the training data, so that they are not used again.
+      - >-
+        Clarify with your privacy experts whether the model may stay in use or has to be retrained without the emails.
+      - >-
+        For the future: keep personal data out of training, and let the model look it up in a database when needed,
+        where it can be deleted.
+    background: >-
+      Models can reproduce parts of their training data, so "it is only numbers" is not a safe answer to the customer.
+      Methods for making a model forget specific content are being researched, but it is hard to prove that nothing is
+      left. The cheapest moment to solve this problem is before training: decide what may go in, and record what did.
+    source:
+      title: "Carlini et al.: Extracting Training Data from Large Language Models"
+      url: https://arxiv.org/abs/2012.07805
+      checked: 2026-12-21

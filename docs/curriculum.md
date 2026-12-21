@@ -1,6 +1,6 @@
 # ModelFluent curriculum
 
-Status: draft for review. Questions exist for 1.1.1 and 1.1.2.
+Status: draft for review. Questions exist for units 1.1 and 1.2.
 
 **Learner:** a professional or leader, typically an engineering manager or product manager, not a software developer; uses chatbots a lot, knows some background from news and short videos. More in the [personas](personas.md).
 **Aim:** understand how LLMs work and what follows for teams that use them, including for agentic coding: make decisions, spot risks, and check claims, both when the team builds with LLMs and when an LLM is part of the product.
@@ -242,6 +242,12 @@ Free to read online, except where noted. Every question links to its source and 
 | 1 | [Large Language Models Lack Understanding of Character Composition of Words](https://arxiv.org/abs/2405.11357) |
 | 1 | [OpenAI: Understanding and counting tokens](https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them) |
 | 1 | [OpenAI: Latency optimization](https://developers.openai.com/api/docs/guides/latency-optimization) |
+| 1 | [Google Machine Learning Crash Course: Embeddings](https://developers.google.com/machine-learning/crash-course/embeddings) |
+| 1 | [Anthropic: Contextual Retrieval](https://www.anthropic.com/research/contextual-retrieval) |
+| 1 | [Anthropic: Tracing the thoughts of a large language model](https://www.anthropic.com/research/tracing-thoughts-language-model) |
+| 1 | [Training Compute-Optimal Large Language Models](https://arxiv.org/abs/2203.15556) |
+| 1 | [Quantifying Memorization Across Neural Language Models](https://arxiv.org/abs/2202.07646) |
+| 1 | [Extracting Training Data from Large Language Models](https://arxiv.org/abs/2012.07805) |
 | 1, 2, 3 | [Deep Dive into LLMs like ChatGPT](https://www.youtube.com/watch?v=7xTGNNLPyMI) (video) |
 | 4, 7, 8 | [What We've Learned From A Year of Building with LLMs](https://applied-llms.org/) |
 | 5 | [Agents](https://huyenchip.com/2025/01/07/agents.html) |
