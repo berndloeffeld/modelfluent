@@ -13,8 +13,9 @@ from sqlalchemy import Engine, func, select, update
 from sqlalchemy.orm import Session
 
 from app.auth import codes
-from app.auth.routes import router
+from app.auth.routes import router as auth_router
 from app.auth.sessions import get_current_user
+from app.learning.routes import router as learning_router
 from app.main import create_app
 from app.models import Base, SignInCode, User, UserSession
 from app.settings import Settings, get_settings, normalize_email
@@ -294,7 +295,9 @@ def test_every_route_except_sign_in_needs_a_session() -> None:
         return any(dependency.call is get_current_user for dependency in route.dependant.dependencies)
 
     public = {
-        route.path for route in router.routes if isinstance(route, APIRoute) and not needs_session(route)
+        route.path
+        for route in [*auth_router.routes, *learning_router.routes]
+        if isinstance(route, APIRoute) and not needs_session(route)
     }
     assert public == {"/auth/code", "/auth/sign-in"}
 

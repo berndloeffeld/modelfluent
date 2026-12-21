@@ -1,6 +1,6 @@
 # ModelFluent plan
 
-As of 2026-12-18. Step 0 is done, the landing page is built, and of step 1 the sign-in works, for the owner only; there is nothing to practise yet. What learners learn is in [curriculum.md](curriculum.md), this file says how the product works and in which order it is built.
+As of 2026-12-18. Step 0 is done, the landing page is built, and of step 1 the sign-in and practice work, for the owner only, with the first six questions. What learners learn is in [curriculum.md](curriculum.md), this file says how the product works and in which order it is built.
 
 Items marked *(proposed)* are not decided yet.
 
@@ -21,6 +21,7 @@ A web app in English, for professionals and leaders who work with large language
 - **Content:** 312 questions in 9 modules and 31 units, plus 7 cases and a checkpoint.
 - **Grading:** Correct, Partly correct or Incorrect, always decided by the learner.
 - **Learned:** a question counts as learned once correct answers, spread over days, show that it is remembered. When it fades, it comes back.
+- **Explained in public:** the page `/learning-method/` describes these rules in plain words, without numbers.
 - **Next unit:** opens when every question of the unit was answered correctly once *(proposed)*.
 - **Next module:** opens when every question of the module was answered correctly once and 60 % are learned.
 - **Further rules** *(proposed)*: what is open stays open; due reviews come before new questions; "Open anyway" keeps one hard question from blocking a learner.
@@ -73,7 +74,7 @@ The reasons are in [ADR-0002](adr/0002-one-backend-one-frontend.md) and [ADR-000
 
 The landing page was brought forward from step 7, so that the domain can be found early. Until there is a sign-up, it offers only the contact address. An imprint and a privacy notice for the landing page are there as well; the privacy notice has to grow with every step that processes personal data.
 
-Step 1 comes as four pull requests: the database setup with the accounts table and the migration check in CI (done), then sign-in (done), then practice and progress, then unlocking and guest access. They add their ADRs (sign-in and sessions, the learning model) and update the architecture overview.
+Step 1 comes as four pull requests: the database setup with the accounts table and the migration check in CI (done), then sign-in (done), then practice and progress (done), then unlocking and guest access.
 
 ## How we know it works
 

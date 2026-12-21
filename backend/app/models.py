@@ -2,10 +2,11 @@
 
 from datetime import datetime
 
-from sqlalchemy import DateTime, ForeignKey, String, func
+from sqlalchemy import CheckConstraint, DateTime, ForeignKey, String, func
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database import Base
+from app.learning.memory import Grade
 
 
 class User(Base):
@@ -41,3 +42,17 @@ class UserSession(Base):
     token_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class Grading(Base):
+    """One self-assessment. Rows are only added: progress is worked out from all of them (ADR-0009)."""
+
+    __tablename__ = "gradings"
+    __table_args__ = (CheckConstraint("grade IN ('correct', 'partly', 'incorrect')", name="grade"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    # The permanent id from the catalog, which is a file and not a table.
+    question_id: Mapped[str] = mapped_column(String(4))
+    grade: Mapped[Grade] = mapped_column(String(10))
+    graded_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))

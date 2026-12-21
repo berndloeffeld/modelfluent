@@ -6,6 +6,7 @@ entry fails the tests instead of reaching learners.
 
 from collections import Counter
 from datetime import date
+from functools import lru_cache
 from pathlib import Path
 from typing import Annotated, Literal
 
@@ -57,3 +58,9 @@ class Catalog(_Strict):
 
 def load_catalog(path: Path = CATALOG_PATH) -> Catalog:
     return Catalog.model_validate(yaml.safe_load(path.read_text(encoding="utf-8")))
+
+
+@lru_cache(maxsize=1)
+def get_catalog() -> Catalog:
+    """The catalog the app works with, read once."""
+    return load_catalog()

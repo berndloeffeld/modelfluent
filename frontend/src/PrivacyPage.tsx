@@ -1,4 +1,4 @@
-import { LegalSection, LegalText, OperatorContact } from './components/LegalText'
+import { TextSection, TextColumn, OperatorContact } from './components/TextColumn'
 import { PageBand } from './components/PageBand'
 import { PageLayout } from './components/PageLayout'
 
@@ -12,11 +12,11 @@ export function PrivacyPage() {
         title="Privacy"
         intro="We count visits without cookies and without following anyone across days. Only signing in sets a cookie."
       />
-      <LegalText>
-        <LegalSection title="Who is responsible">
+      <TextColumn>
+        <TextSection title="Who is responsible">
           <OperatorContact />
-        </LegalSection>
-        <LegalSection title="Visiting the website">
+        </TextSection>
+        <TextSection title="Visiting the website">
           <p>
             When you open a page, your browser sends technical data, such as your IP address, the time, the page you
             open, and your browser type. It is needed to deliver the page and to keep the website secure and available.
@@ -35,8 +35,8 @@ export function PrivacyPage() {
             The legal basis is Art. 6 (1) (f) GDPR: our legitimate interest in running the website reliably and
             securely.
           </p>
-        </LegalSection>
-        <LegalSection title="Visitor statistics">
+        </TextSection>
+        <TextSection title="Visitor statistics">
           <p>
             To see how often our public pages are read and where visitors come from, we use Umami Cloud by Umami
             Software, Inc. (USA), which processes the data on our behalf. The part behind the sign-in, including the
@@ -57,8 +57,8 @@ export function PrivacyPage() {
             The legal basis is Art. 6 (1) (f) GDPR: our legitimate interest in learning which pages are useful. If your
             browser sends the “Do Not Track” signal, your visit is not counted.
           </p>
-        </LegalSection>
-        <LegalSection title="Writing to us">
+        </TextSection>
+        <TextSection title="Writing to us">
           <p>
             If you write to us, we process your email address and what you write, to answer you. Our mailbox is hosted
             by IONOS SE (Germany), which processes the messages on our behalf.
@@ -71,8 +71,8 @@ export function PrivacyPage() {
             We delete your message once your request is settled. You can ask us to delete it earlier at any time. Legal
             duties to keep records stay unaffected.
           </p>
-        </LegalSection>
-        <LegalSection title="Signing in">
+        </TextSection>
+        <TextSection title="Signing in">
           <p>
             ModelFluent is in a closed beta. If you take part, we store your email address and when your account was
             created. If you enter another address on the sign-in page, we do not store it.
@@ -91,15 +91,26 @@ export function PrivacyPage() {
             The legal basis is Art. 6 (1) (b) GDPR: we need this data to give you your account. We keep it until you ask
             us to delete the account.
           </p>
-        </LegalSection>
-        <LegalSection title="Transfers outside the EU">
+        </TextSection>
+        <TextSection title="Practising">
+          <p>
+            When you grade your answer to a question, we store the question, your grade and the time with your account.
+            From this we work out which questions you have learned and when to ask you again. What you write as an
+            answer stays in your browser: we do not receive it.
+          </p>
+          <p>
+            The legal basis is Art. 6 (1) (b) GDPR: this is what the account is for. We keep your grades until you ask
+            us to delete the account.
+          </p>
+        </TextSection>
+        <TextSection title="Transfers outside the EU">
           <p>
             Where Render, Better Stack, Resend or Umami process data in the USA, the transfer is based on an adequacy
             decision of the European Commission (EU-US Data Privacy Framework) or on the EU standard contractual clauses
             (Art. 44 ff. GDPR).
           </p>
-        </LegalSection>
-        <LegalSection title="Your rights">
+        </TextSection>
+        <TextSection title="Your rights">
           <p>
             You have the right to access your data (Art. 15 GDPR), to have it corrected (Art. 16) or deleted (Art. 17),
             to restrict its processing (Art. 18), and to receive it in a portable format (Art. 20). Write to the email
@@ -114,9 +125,9 @@ export function PrivacyPage() {
             protection authority. The one responsible for us is the Berlin Commissioner for Data Protection and Freedom
             of Information, Alt-Moabit 59–61, 10555 Berlin, Germany.
           </p>
-        </LegalSection>
+        </TextSection>
         <p className="text-small text-muted">As of 21 December 2026</p>
-      </LegalText>
+      </TextColumn>
     </PageLayout>
   )
 }

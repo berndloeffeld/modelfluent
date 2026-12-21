@@ -14,3 +14,4 @@ A decision is never edited away: a later ADR supersedes or amends it, and both `
 | [0006](0006-sign-in-with-a-code-and-sessions-in-the-database.md) | Sign-in with an email code, sessions in the database | Accepted |
 | [0007](0007-app-page-from-the-same-build.md) | The app page comes from the same build as the static pages | Accepted, amends [ADR-0004](0004-static-landing-page-without-javascript.md) |
 | [0008](0008-umami-cloud-for-visitor-statistics.md) | Umami Cloud for visitor statistics | Accepted, amends [ADR-0004](0004-static-landing-page-without-javascript.md) |
+| [0009](0009-learning-progress-from-a-log-of-grades.md) | Learning progress from a log of grades | Accepted |

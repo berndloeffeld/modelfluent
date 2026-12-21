@@ -2,7 +2,7 @@
 
 What exists today: the parts of the system, how they fit together, and where each responsibility lives. Why it is built this way is in the [ADRs](adr/README.md), what comes next in the [plan](plan.md). A part is added here in the pull request that builds it, not before.
 
-> **State (2026-12-21): sign-in only.** The backend serves the static pages and the app page at `/app/`, where an address on the list can sign in and out. There is nothing to practise yet. Frontend and backend ship as one image. The external services are Resend, for the emails with the codes, and Umami Cloud, for visitor statistics on the static pages.
+> **State (2026-12-21): sign-in and practice.** The backend serves the static pages and the app page at `/app/`, where an address on the list can sign in, practise the questions in the catalog and see how many are learned. Units and modules do not unlock yet, and there is no guest access. Frontend and backend ship as one image. The external services are Resend, for the emails with the codes, and Umami Cloud, for visitor statistics on the static pages.
 
 ## Overview
 
@@ -19,13 +19,11 @@ graph LR
     Learner --> Frontend
     Backend -- serves --> Frontend
     Frontend -- "JSON, /api" --> Backend
-    Backend -. reads .-> Catalog
+    Backend -- reads --> Catalog
     Backend --> DB
     Backend --> Resend
     Frontend -- "static pages only" --> Umami
 ```
-
-Solid lines work today. The dotted line is decided ([ADR-0003](adr/0003-question-catalog-in-the-repository.md)) but not built.
 
 ## Backend
 
@@ -37,21 +35,24 @@ One FastAPI application, Python 3.12. The `Dockerfile` in the root builds the fr
 | `backend/app/settings.py` | The settings from environment variables, listed in the [README](../README.md#settings) |
 | `backend/app/auth/` | Sign-in: `routes.py` (the routes under `/api/auth`), `codes.py` (issuing and checking codes), `email.py` (sending them), `sessions.py` (the cookie, and `CurrentUser` for every route that needs an account) |
 | `backend/app/database.py` | Reads the database address from `DATABASE_URL` and opens sessions on it; base class of all tables |
-| `backend/app/models.py` | The tables: accounts, sign-in codes and sessions |
+| `backend/app/models.py` | The tables: accounts, sign-in codes, sessions and grades |
 | `backend/migrations/` | Alembic migrations, one file per change of the tables. Part of the image, which runs them each time it starts |
-| `backend/app/content/` | Format and rules of the question catalog, and the function that loads and validates it. Only the tests call it so far |
+| `backend/app/content/` | Format and rules of the question catalog, and the function that loads and validates it. The app loads it once, at the start ([ADR-0003](adr/0003-question-catalog-in-the-repository.md)) |
+| `backend/app/learning/` | Practice: `routes.py` (`GET /api/practice` with the progress and the next round, `POST /api/gradings` to save a grade), `memory.py` (the learning model, [ADR-0009](adr/0009-learning-progress-from-a-log-of-grades.md)) |
 | `backend/app/data/` | The question catalog itself, `questions.yaml` |
 
 ## Frontend
 
-A single-page app: React and TypeScript, styled with Tailwind, built by Vite into static files. The landing page, the imprint and the privacy notice are rendered to plain HTML without the app's JavaScript during the build ([ADR-0004](adr/0004-static-landing-page-without-javascript.md)); the app page at `/app/` runs in the browser ([ADR-0007](adr/0007-app-page-from-the-same-build.md)). The fonts are part of the build, so the only thing a page loads from a third party is Umami's script, on the static pages of a build with a website id ([ADR-0008](adr/0008-umami-cloud-for-visitor-statistics.md)). The design rules are in the [plan](plan.md#design).
+A single-page app: React and TypeScript, styled with Tailwind, built by Vite into static files. The landing page, the page about the learning method, the imprint and the privacy notice are rendered to plain HTML without the app's JavaScript during the build ([ADR-0004](adr/0004-static-landing-page-without-javascript.md)); the app page at `/app/` runs in the browser ([ADR-0007](adr/0007-app-page-from-the-same-build.md)). The fonts are part of the build, so the only thing a page loads from a third party is Umami's script, on the static pages of a build with a website id ([ADR-0008](adr/0008-umami-cloud-for-visitor-statistics.md)). The design rules are in the [plan](plan.md#design).
 
 | Path | Responsibility |
 |---|---|
 | `frontend/src/main.tsx` | Entry point: loads the fonts and styles and mounts the page. In production, static pages keep only the fonts and styles |
 | `frontend/src/pages.ts` | The list of all pages, and which of them are interactive |
 | `frontend/src/App.tsx` | The landing page |
-| `frontend/src/LearnerApp.tsx`, `frontend/src/SignIn.tsx` | The part behind the sign-in, and the sign-in itself |
+| `frontend/src/LearningMethodPage.tsx` | Explains to learners and search engines how questions are repeated and count as learned |
+| `frontend/src/LearnerApp.tsx`, `frontend/src/SignIn.tsx` | Decides whether the learner is signed in, and the sign-in itself |
+| `frontend/src/Learn.tsx`, `frontend/src/PracticeRound.tsx` | The learner's start page with the progress, and a round of questions |
 | `frontend/src/api.ts` | All calls to the backend |
 | `frontend/src/ImprintPage.tsx`, `frontend/src/PrivacyPage.tsx` | The legal pages |
 | `frontend/src/site.ts` | Contact address and operator |
@@ -59,11 +60,11 @@ A single-page app: React and TypeScript, styled with Tailwind, built by Vite int
 | `frontend/scripts/prerender.js` | Last step of the build: writes every page as an HTML file, the static ones without the script of the app and, if configured, with Umami's |
 | `frontend/public/` | Files served as they are: icon, link preview image, `robots.txt`, `sitemap.xml` |
 | `frontend/src/index.css` | The design tokens (colours, fonts, type sizes) and base styles; Tailwind's own colours and text sizes are switched off |
-| `frontend/src/components/` | Shared components and the styles of buttons and fields. The pages do not use `AnswerPanel` and `ProgressBar` yet |
+| `frontend/src/components/` | Shared components and the styles of buttons and fields |
 
 ## Content
 
-A question lives in the catalog and names a goal in the [curriculum](curriculum.md). The tests load the catalog, which validates every entry, and check that each goal exists. Learning progress will refer to a question by its permanent id.
+A question lives in the catalog and names a goal in the [curriculum](curriculum.md). The tests load the catalog, which validates every entry, and check that each goal exists. A grade refers to a question by its permanent id. What a learner writes as an answer stays in the browser.
 
 ## Quality gates
 

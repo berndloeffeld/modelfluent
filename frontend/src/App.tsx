@@ -46,6 +46,11 @@ export function App() {
               </li>
             ))}
           </ol>
+          <p className="mt-6">
+            <a className="underline underline-offset-3 hover:text-muted" href="/learning-method/">
+              When questions come back, and when they count as learned
+            </a>
+          </p>
         </section>
         <section aria-labelledby="curriculum">
           <h2 id="curriculum" className="text-section">

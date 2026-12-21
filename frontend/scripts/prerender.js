@@ -26,13 +26,25 @@ if (!shell.includes(ROOT) || !SCRIPT.test(shell) || !landingHead) {
   throw new Error('prerender: dist/index.html has no empty root, no script or no landing page block')
 }
 
-const head = ({ path, title, interactive }) => {
+const head = ({ path, title, description, interactive }) => {
   if (!title) return landingHead[1]
+  const tags = [`<title>${title}</title>`]
   // Search engines have no use for a page behind a sign-in.
-  const second = interactive
-    ? '<meta name="robots" content="noindex" />'
-    : `<link rel="canonical" href="https://modelfluent.com${path}" />`
-  return `<title>${title}</title>\n    ${second}`
+  if (interactive) tags.push('<meta name="robots" content="noindex" />')
+  else tags.push(`<link rel="canonical" href="https://modelfluent.com${path}" />`)
+  if (description) {
+    tags.push(
+      `<meta name="description" content="${description}" />`,
+      '<meta property="og:type" content="article" />',
+      '<meta property="og:site_name" content="ModelFluent" />',
+      `<meta property="og:url" content="https://modelfluent.com${path}" />`,
+      `<meta property="og:title" content="${title}" />`,
+      `<meta property="og:description" content="${description}" />`,
+      '<meta property="og:image" content="https://modelfluent.com/og.png" />',
+      '<meta name="twitter:card" content="summary_large_image" />',
+    )
+  }
+  return tags.join('\n    ')
 }
 
 const vite = await createServer({ server: { middlewareMode: true, ws: false }, appType: 'custom', logLevel: 'error' })
