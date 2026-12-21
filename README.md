@@ -2,7 +2,7 @@
 
 A web app for learning how large language models work, for engineering managers, product managers and other professionals and leaders who work with AI, not for software developers. Learners answer in their own words, reveal the model answer, grade themselves, and repeat until it sticks.
 
-**Status:** early development. The landing page is online, and the sign-in works for a closed beta; there is nothing to practise yet. What comes next is in [docs/plan.md](docs/plan.md), the planned content in [docs/curriculum.md](docs/curriculum.md).
+**Status:** early development. The landing page is online, and in a closed beta, learners can sign in and practise the first questions. What comes next is in [docs/plan.md](docs/plan.md), the planned content in [docs/curriculum.md](docs/curriculum.md).
 
 ## Layout
 

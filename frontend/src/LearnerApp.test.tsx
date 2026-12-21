@@ -4,6 +4,7 @@ import { beforeEach, expect, test, vi } from 'vitest'
 import { LearnerApp } from './LearnerApp'
 
 const ME = { email: 'me@example.com' }
+const NOTHING_TO_DO = { total: 6, learned: 0, due: 0, new: 0, next_due_at: null, round: [] }
 const server = vi.fn<typeof fetch>()
 
 beforeEach(() => {
@@ -34,7 +35,7 @@ async function enterCode(code: string) {
 }
 
 test('signs in with a code and out again', async () => {
-  answers([401], [202], [200, ME], [204])
+  answers([401], [202], [200, ME], [200, NOTHING_TO_DO], [204])
   render(<LearnerApp />)
   expect(screen.getByRole('status')).toHaveTextContent('Loading')
 
@@ -44,9 +45,13 @@ test('signs in with a code and out again', async () => {
   expect(lastRequest()).toEqual({ path: '/api/auth/code', method: 'POST', body: ME })
 
   await enterCode(' 012 345 ')
-  expect(await screen.findByRole('heading', { name: 'You are signed in' })).toBeInTheDocument()
+  expect(await screen.findByRole('heading', { name: 'Practice' })).toBeInTheDocument()
   expect(screen.getByText(ME.email)).toBeInTheDocument()
-  expect(lastRequest()).toEqual({ path: '/api/auth/sign-in', method: 'POST', body: { ...ME, code: '012345' } })
+  expect(server).toHaveBeenCalledWith(
+    '/api/auth/sign-in',
+    expect.objectContaining({ method: 'POST', body: JSON.stringify({ ...ME, code: '012345' }) }),
+  )
+  await screen.findByText(/Nothing to practise/)
 
   fireEvent.click(screen.getByRole('button', { name: 'Sign out' }))
   expect(await screen.findByLabelText('Email address')).toBeInTheDocument()
@@ -54,20 +59,20 @@ test('signs in with a code and out again', async () => {
 })
 
 test('keeps a signed-in learner signed in', async () => {
-  answers([200, ME])
+  answers([200, ME], [200, NOTHING_TO_DO])
   render(<LearnerApp />)
   expect(await screen.findByText(ME.email)).toBeInTheDocument()
 })
 
 test.each([400, 422])('says when the code is wrong (%i) and accepts another try', async (status) => {
-  answers([401], [202], [status], [200, ME])
+  answers([401], [202], [status], [200, ME], [200, NOTHING_TO_DO])
   render(<LearnerApp />)
   await enterEmail()
   await enterCode('000000')
   expect(await screen.findByRole('alert')).toHaveTextContent('wrong or has expired')
   expect(screen.getByLabelText('Code')).toBeInvalid()
   await enterCode('123456')
-  expect(await screen.findByRole('heading', { name: 'You are signed in' })).toBeInTheDocument()
+  expect(await screen.findByRole('heading', { name: 'Practice' })).toBeInTheDocument()
 })
 
 test('says when the address is not valid', async () => {
@@ -109,8 +114,9 @@ test('shows a failed server as a failure, not as signed out', async () => {
 })
 
 test('stays signed in when signing out fails', async () => {
-  answers([200, ME], [500], [401])
+  answers([200, ME], [200, NOTHING_TO_DO], [500], [401])
   render(<LearnerApp />)
+  await screen.findByText(/Nothing to practise/)
   fireEvent.click(await screen.findByRole('button', { name: 'Sign out' }))
   expect(await screen.findByRole('alert')).toHaveTextContent('did not work')
   // The session has ended in the meantime: that is as good as signed out.

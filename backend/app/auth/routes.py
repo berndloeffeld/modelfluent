@@ -34,11 +34,7 @@ class Account(BaseModel):
     email: str
 
 
-def no_store(response: Response) -> None:
-    response.headers["Cache-Control"] = "no-store"
-
-
-router = APIRouter(prefix="/auth", dependencies=[Depends(no_store)])
+router = APIRouter(prefix="/auth")
 
 
 @router.post("/code", status_code=202)
