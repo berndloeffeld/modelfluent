@@ -60,22 +60,24 @@ test('goes through a round: answer, compare, grade, next question', async () => 
   answers([200, practice()], [204], [204], [200, practice({ learned: 2, round: [] })])
   await startRound()
 
-  expect(screen.getByRole('heading', { level: 1, name: 'Question 1 of 2' })).toBeInTheDocument()
-  expect(screen.getByRole('heading', { name: 'Question text 1?' })).toHaveFocus()
+  expect(screen.getByText('Question 1 of 2 · Explain')).toBeInTheDocument()
+  expect(screen.getByRole('heading', { level: 1, name: 'Question text 1?' })).toBeInTheDocument()
+  expect(screen.getByLabelText('Your answer')).toHaveFocus()
   expect(screen.queryByText('First point')).not.toBeInTheDocument()
   expect(screen.queryByRole('button', { name: 'Correct' })).not.toBeInTheDocument()
 
   fireEvent.change(screen.getByLabelText('Your answer'), { target: { value: 'My words' } })
   press('Show the model answer')
   const answer = screen.getByRole('region', { name: 'Model answer' })
-  expect(answer.parentElement).toHaveFocus()
+  expect(screen.getByRole('group', { name: 'How good was your answer?' })).toHaveFocus()
   expect(within(answer).getAllByRole('listitem')).toHaveLength(2)
   expect(answer).toHaveTextContent('Some background')
   expect(within(answer).getByRole('link')).toHaveAttribute('href', 'https://example.com/source')
-  expect(screen.getByLabelText('Your answer')).toHaveValue('My words')
+  expect(screen.getByRole('region', { name: 'Your answer' })).toHaveTextContent('My words')
 
   press('Partly correct')
-  expect(await screen.findByRole('heading', { name: 'Question text 2?' })).toHaveFocus()
+  expect(await screen.findByRole('heading', { name: 'Question text 2?' })).toBeInTheDocument()
+  expect(screen.getByLabelText('Your answer')).toHaveFocus()
   expect(server).toHaveBeenLastCalledWith(
     '/api/gradings',
     expect.objectContaining({ method: 'POST', body: '{"question_id":"q001","grade":"partly"}' }),
@@ -83,6 +85,7 @@ test('goes through a round: answer, compare, grade, next question', async () => 
   expect(screen.getByLabelText('Your answer')).toHaveValue('')
 
   press('Show the model answer')
+  expect(screen.queryByRole('region', { name: 'Your answer' })).not.toBeInTheDocument()
   expect(screen.queryByText('Background')).not.toBeInTheDocument()
   press('Correct')
   expect(await screen.findByText('2 of 6 questions learned')).toBeInTheDocument()
@@ -129,4 +132,64 @@ test('returns to the sign-in when the session ends during a round', async () => 
   press('Show the model answer')
   press('Correct')
   await vi.waitFor(() => expect(onSignedOut).toHaveBeenCalledOnce())
+})
+
+const key = (name: string, options = {}) => fireEvent.keyDown(document.activeElement!, { key: name, ...options })
+const isRevealed = () => screen.queryByRole('region', { name: 'Model answer' }) !== null
+
+test('the whole round works with the keyboard', async () => {
+  answers([200, practice()], [204])
+  await startRound()
+  expect(screen.getByText(/Shift\+Enter: new line/)).toBeInTheDocument()
+  key('Enter', { shiftKey: true })
+  key('Enter', { isComposing: true })
+  key('Enter', { repeat: true })
+  expect(isRevealed()).toBe(false)
+  key('Enter')
+  expect(isRevealed()).toBe(true)
+
+  const button = (name: string) => screen.getByRole('button', { name })
+  key('Tab')
+  expect(button('Correct')).toHaveFocus()
+  key('ArrowLeft')
+  expect(button('Incorrect')).toHaveFocus()
+  key('ArrowRight')
+  expect(button('Correct')).toHaveFocus()
+  key('Tab')
+  key('Tab')
+  expect(button('Incorrect')).toHaveFocus()
+  // At the end, Tab is left to the browser, which goes on to the rest of the page.
+  expect(key('Tab')).toBe(true)
+  key('Tab', { shiftKey: true })
+  expect(button('Partly correct')).toHaveFocus()
+  key('a')
+  expect(button('Partly correct')).toHaveFocus()
+})
+
+test('Tab leads from the answer to the button', async () => {
+  answers([200, practice()])
+  await startRound()
+  key('Tab')
+  expect(screen.getByRole('button', { name: 'Show the model answer' })).toHaveFocus()
+})
+
+test('on a touch keyboard, Enter is a line break and there are no hints', async () => {
+  vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener() {}, removeEventListener() {} }))
+  answers([200, practice()])
+  await startRound()
+  expect(screen.queryByText(/Shift\+Enter/)).not.toBeInTheDocument()
+  key('Enter')
+  expect(isRevealed()).toBe(false)
+  key('Enter', { ctrlKey: true })
+  expect(isRevealed()).toBe(true)
+})
+
+test('a second click while saving does not grade twice', async () => {
+  answers([200, practice()], [204])
+  await startRound()
+  press('Show the model answer')
+  press('Correct')
+  press('Correct')
+  expect(await screen.findByRole('heading', { name: 'Question text 2?' })).toBeInTheDocument()
+  expect(server).toHaveBeenCalledTimes(2)
 })

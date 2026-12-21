@@ -20,6 +20,7 @@ A web app in English, for professionals and leaders who work with large language
 
 - **Content:** 312 questions in 9 modules and 31 units, plus 7 cases and a checkpoint.
 - **Grading:** Correct, Partly correct or Incorrect, always decided by the learner.
+- **By keyboard:** a round works without a mouse: Enter shows the model answer (Shift+Enter is a new line), Tab or the arrow keys choose a grade, Enter saves it.
 - **Learned:** a question counts as learned once correct answers, spread over days, show that it is remembered. When it fades, it comes back.
 - **Explained in public:** the page `/learning-method/` describes these rules in plain words, without numbers.
 - **Next unit:** opens when every question of the unit was answered correctly once *(proposed)*.
