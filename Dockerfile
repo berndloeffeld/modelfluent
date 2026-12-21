@@ -15,8 +15,13 @@ WORKDIR /app/backend
 COPY backend/requirements.txt ./
 RUN pip install --no-cache-dir --require-hashes -r requirements.txt
 COPY backend/app ./app
+# For the migrations, see CMD.
+COPY backend/pyproject.toml ./
+COPY backend/migrations ./migrations
 COPY --from=frontend /app/frontend/dist /app/frontend/dist
 RUN useradd --system app
 USER app
 EXPOSE 10000
-CMD ["sh", "-c", "exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-10000}"]
+# Migrates first. If that fails, the app does not start, so a deploy with a broken migration never
+# replaces the running version. Without a database, only the static pages work.
+CMD ["sh", "-c", "if [ -n \"$DATABASE_URL\" ]; then alembic upgrade head || exit 1; fi; exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-10000}"]

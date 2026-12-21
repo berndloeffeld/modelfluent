@@ -1,6 +1,6 @@
 # ModelFluent plan
 
-As of 2026-12-18. Step 0 is done, the landing page is built, and step 1 has begun with the database setup; learners cannot use anything of the app yet. What learners learn is in [curriculum.md](curriculum.md), this file says how the product works and in which order it is built.
+As of 2026-12-18. Step 0 is done, the landing page is built, and of step 1 the sign-in works, for the owner only; there is nothing to practise yet. What learners learn is in [curriculum.md](curriculum.md), this file says how the product works and in which order it is built.
 
 Items marked *(proposed)* are not decided yet.
 
@@ -36,8 +36,9 @@ A web app in English, for professionals and leaders who work with large language
 ## Accounts
 
 - Sign-in with an email address and a six-digit code. No password.
-- Signing out ends the session on every device *(proposed)*.
-- During the closed beta, only listed addresses can sign in.
+- One mailbox is one account: upper case makes no difference, and for Google addresses neither do dots, a `+` suffix or `googlemail.com`.
+- Signing out ends the session on every device.
+- During the closed beta, only the owner can sign in.
 
 ## Design
 
@@ -57,10 +58,10 @@ The reasons are in [ADR-0002](adr/0002-one-backend-one-frontend.md) and [ADR-000
 | Step | Result | Status |
 |---|---|---|
 | 0. Quality gates | Hooks, CI, Dependabot, licence, curriculum, protected `main` | done |
-| 1. Accounts and learning | Sign-in, practice, progress, unlocking and guest access; runs locally | in progress |
+| 1. Accounts and learning | Sign-in, practice, progress, unlocking and guest access | in progress |
 | 2. AI check | For questions, paid with starting tokens | |
 | 3. Pilot content | Module 1, the unit "Tests and review", and the case "Should we merge this?" (42 questions and 1 case), proofread by the owner | |
-| 4. Closed beta | Online for invited testers | |
+| 4. Closed beta | Everything up to here online, for the owner only | |
 | 5. Remaining content | Module by module, each with its cases | |
 | 6. Checkpoint | Mixed check across several modules | |
 | 7. Public launch, free | Terms of use, account deletion, abuse protection, small admin area | |
@@ -68,7 +69,7 @@ The reasons are in [ADR-0002](adr/0002-one-backend-one-frontend.md) and [ADR-000
 
 The landing page was brought forward from step 7, so that the domain can be found early. Until there is a sign-up, it offers only the contact address. An imprint and a privacy notice for the landing page are there as well; the privacy notice has to grow with every step that processes personal data.
 
-Step 1 comes as four pull requests: the database setup with the accounts table and the migration check in CI (done), then sign-in, then practice and progress, then unlocking and guest access. They add their ADRs (sign-in and sessions, the learning model) and update the architecture overview.
+Step 1 comes as four pull requests: the database setup with the accounts table and the migration check in CI (done), then sign-in (done), then practice and progress, then unlocking and guest access. They add their ADRs (sign-in and sessions, the learning model) and update the architecture overview.
 
 ## How we know it works
 
