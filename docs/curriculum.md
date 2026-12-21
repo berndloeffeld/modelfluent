@@ -2,11 +2,11 @@
 
 Status: draft for review. No questions written yet.
 
-**Learner:** a professional or leader, typically an engineering manager or product manager, not a software developer; uses chatbots a lot, knows some background from news and short videos.
+**Learner:** a professional or leader, typically an engineering manager or product manager, not a software developer; uses chatbots a lot, knows some background from news and short videos. More in the [personas](personas.md).
 **Aim:** understand how LLMs work and what follows for teams that use them, including for agentic coding: make decisions, spot risks, and check claims, both when the team builds with LLMs and when an LLM is part of the product.
 **Out of scope:** formulas, derivations, writing code, product comparisons and prices.
 
-**Size:** 9 modules, 30 units, 100 goals, 300 questions (6 to 12 per unit).
+**Size:** 9 modules, 31 units, 104 goals, 312 questions (6 to 12 per unit).
 On top of that: 7 [cases](#cases) and a [checkpoint](#checkpoint).
 
 Each goal gets three questions from different angles, normally one per depth:
@@ -87,6 +87,12 @@ Every goal completes the sentence "You can ...".
 - **4.3.1** explain retrieval-augmented generation step by step
 - **4.3.2** tell whether a wrong answer comes from retrieval or from generation
 - **4.3.3** decide between RAG, long context and a direct tool query
+
+### 4.4 Working with generated documents
+- **4.4.1** check a generated document for invented facts, figures, sources and commitments, and match the effort to what a mistake would cost
+- **4.4.2** explain what a summary can lose or distort, and check it against its sources
+- **4.4.3** recognise a document that reads well but hides assumptions, stays vague or avoids the decision
+- **4.4.4** decide which parts of a document a model may draft, and which judgement stays with you, such as the priorities in a roadmap
 
 ## Module 5: Agents and tools
 
@@ -197,7 +203,7 @@ Every goal completes the sentence "You can ...".
 
 ## Cases
 
-Cases train judgement on realistic material: a specification, a pull request, a session log, a report. They come on top of the 300 questions.
+Cases train judgement on realistic material: a specification, a pull request, a session log, a report. They come on top of the 312 questions.
 
 **Flow:** read the material, then work through about five steps that build on each other. For each step: answer in your own words, reveal the worked solution, and give yourself points. The result at the end says what the decision would have meant for the team.
 
@@ -248,4 +254,4 @@ Free to read online, except where noted. Every question links to its source and 
 | 9 | [DORA 2025: State of AI-assisted Software Development](https://dora.dev/research/2025/dora-report/) |
 | 9 | [METR: update on measuring developer productivity, February 2026](https://metr.org/blog/2026-02-24-uplift-update/) |
 
-Still open: free sources for training bias (2.1, 3.2), benchmarks (3.3), and privacy and law (7.3).
+Still open: free sources for training bias (2.1, 3.2), benchmarks (3.3), working with generated documents (4.4), and privacy and law (7.3).

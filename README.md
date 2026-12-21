@@ -16,6 +16,7 @@ A web app for learning how large language models work, for engineering managers,
 | `docs/adr/` | Why it is built this way, one file per decision ([index](docs/adr/README.md)) |
 | `docs/plan.md` | How the product works and in which order it is built |
 | `docs/curriculum.md` | Learning goals; every question belongs to one |
+| `docs/personas.md` | Who the product and the questions are written for |
 
 ## Setup
 
