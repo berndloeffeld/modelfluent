@@ -4,7 +4,6 @@
 -r requirements.in
 pytest==9.2.0
 pytest-cov==7.1.0
-httpx==0.29.0
 mypy==2.4.1
 ruff==0.17.7
 pip-audit==2.10.1

@@ -10,7 +10,7 @@ export function PrivacyPage() {
       <PageBand
         label="Legal"
         title="Privacy"
-        intro="This website sets no cookies, has no analytics and loads nothing from third parties."
+        intro="There is no analytics, and nothing is loaded from third parties. Only signing in sets a cookie."
       />
       <LegalText>
         <LegalSection title="Who is responsible">
@@ -50,11 +50,31 @@ export function PrivacyPage() {
             duties to keep records stay unaffected.
           </p>
         </LegalSection>
+        <LegalSection title="Signing in">
+          <p>
+            ModelFluent is in a closed beta. If you take part, we store your email address and when your account was
+            created. If you enter another address on the sign-in page, we do not store it.
+          </p>
+          <p>
+            To sign you in, we email you a code. Resend (USA) sends this email on our behalf and processes your address
+            and the message. We store a code only in encoded form. It expires after 10 minutes; the next time someone in
+            the beta asks for a code, we delete those that are older than a day.
+          </p>
+          <p>
+            When you have signed in, we set one cookie. It keeps you signed in for up to 30 days and is deleted when you
+            sign out. It is strictly necessary for this, so it needs no consent (Section 25 (2) TDDDG), and it is not
+            used for anything else.
+          </p>
+          <p>
+            The legal basis is Art. 6 (1) (b) GDPR: we need this data to give you your account. We keep it until you ask
+            us to delete the account.
+          </p>
+        </LegalSection>
         <LegalSection title="Transfers outside the EU">
           <p>
-            Where Render or Better Stack process data in the USA, the transfer is based on an adequacy decision of the
-            European Commission (EU-US Data Privacy Framework) or on the EU standard contractual clauses (Art. 44 ff.
-            GDPR).
+            Where Render, Better Stack or Resend process data in the USA, the transfer is based on an adequacy decision
+            of the European Commission (EU-US Data Privacy Framework) or on the EU standard contractual clauses (Art. 44
+            ff. GDPR).
           </p>
         </LegalSection>
         <LegalSection title="Your rights">
