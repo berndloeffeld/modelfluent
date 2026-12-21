@@ -1,2 +1,131 @@
 # The question catalog. Format and rules: app/content/catalog.py. Goals: docs/curriculum.md.
-questions: []
+questions:
+  - id: q001
+    goal: 1.1.1
+    depth: explain
+    question: What is a token, and why do language models work with tokens instead of whole words or single letters?
+    points:
+      - "A token is a chunk of text: a whole word, part of a word, a single character or a punctuation mark."
+      - Whole words would need a huge vocabulary, and new or rare words would still be missing.
+      - Single letters need only a tiny vocabulary, but they make every text very long, and one letter carries little meaning.
+      - "Tokens are the compromise: common words stay whole, rare words are built from pieces."
+    background: >-
+      A model can only calculate with numbers, so text must first be cut into pieces from a fixed list, each with
+      its own number. English alone has over 500,000 words, and "dog" and "dogs" would start out as unrelated
+      entries. With letters, one word can turn into ten or more pieces to process. Subword tokens avoid both
+      problems: "tokenization" can become "token" + "ization".
+    source:
+      title: "Hugging Face LLM Course: Tokenizers"
+      url: https://huggingface.co/learn/llm-course/en/chapter2/4
+      checked: 2026-12-21
+
+  - id: q002
+    goal: 1.1.1
+    depth: connect
+    question: >-
+      Your company has just invented a product name that appears in no training text. Why can a chatbot still read
+      and write it, and what can go wrong?
+    points:
+      - The model has no fixed list of whole words, so a new word is not an error for it.
+      - The name is split into smaller known pieces, down to single characters if necessary.
+      - The model can therefore repeat the name and use it in sentences.
+      - >-
+        But being able to process a name is not the same as knowing what it stands for: the model may guess from
+        the pieces or from similar names.
+      - So the prompt has to say what the product is.
+    background: >-
+      A system based on whole words would have to replace every unknown word with a placeholder such as "unknown",
+      and the name would be lost. Subword tokens avoid this, because almost any word can be built from pieces. That
+      is useful for names, technical terms and typos. The downside is that nothing visibly fails: the chatbot
+      writes fluently about the product even if it has no information about it. If you call a payroll tool
+      "Sunleaf" without explaining it, you may get a text about gardening or solar power.
+    source:
+      title: "Hugging Face LLM Course: Tokenizers"
+      url: https://huggingface.co/learn/llm-course/en/chapter2/4
+      checked: 2026-12-21
+
+  - id: q003
+    goal: 1.1.1
+    depth: decide
+    question: >-
+      You ask a chatbot to shorten 40 product descriptions to at most 150 characters each. It replies: "Done, all
+      are under 150 characters." The shop system cuts off anything longer. Why should you doubt this, and what do
+      you do?
+    points:
+      - "The statement is generated text, not proof that anything was counted."
+      - >-
+        The model works with tokens, not characters. It does not see how many characters a token has, so exact
+        counts are a weak spot.
+      - Let ordinary software count, such as a spreadsheet, or a tool the chatbot demonstrably ran.
+      - Have only the texts that are too long shortened again, then recount.
+      - "Still read the texts: the right length says nothing about the right content."
+    background: >-
+      Split the work by strength: the model rephrases, and conventional software counts exactly. The same applies
+      to other exact text rules, such as word limits or "never use the letter e". Newer models handle many such
+      tasks better than older ones, but a count you can check in seconds is not worth trusting blindly.
+    source:
+      title: Large Language Models Lack Understanding of Character Composition of Words
+      url: https://arxiv.org/abs/2405.11357
+      checked: 2026-12-21
+
+  - id: q004
+    goal: 1.1.2
+    depth: explain
+    question: Limits and prices of language models are given in tokens, not in words or pages. What exactly gets counted?
+    points:
+      - >-
+        Everything the model receives counts as input: your message, the earlier conversation, attached documents
+        and hidden instructions.
+      - Everything it generates counts as output, including reasoning steps you may never see.
+      - Both together must fit into the context window, the maximum the model can handle at once.
+      - With pay-per-use access, you pay for both, often at different rates.
+    background: >-
+      Tokens are the unit the model processes, so they are also the natural unit for limits and bills. As a rule of
+      thumb, 100 tokens are about 75 English words. The ratio changes with the language, the kind of text and the
+      model. A short question can still be a large request: the 30-page attachment counts too.
+    source:
+      title: "OpenAI: Understanding and counting tokens"
+      url: https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them
+      checked: 2026-12-21
+
+  - id: q005
+    goal: 1.1.2
+    depth: connect
+    question: >-
+      Request A: a 100-page report goes in, one sentence comes out. Request B: one sentence goes in, a 10-page
+      report comes out. What makes each of them slow or expensive?
+    points:
+      - "A is heavy on input: the report uses up context and is paid for, even though the answer is tiny."
+      - In A, you mostly wait before the answer starts, because the model has to process the report first.
+      - "B is heavy on output: the model generates the text token by token, so the wait grows with the length."
+      - "The remedies differ: for A, send only the relevant parts; for B, ask for a shorter answer."
+    background: >-
+      "Make it faster" has no single answer. First find out whether the time is spent before the first word or while
+      the text is being written. If a model reasons before it answers, a short reply can also take long. Showing the
+      text as it is generated does not shorten the total time, but people can start reading earlier.
+    source:
+      title: "OpenAI: Latency optimization"
+      url: https://developers.openai.com/api/docs/guides/latency-optimization
+      checked: 2026-12-21
+
+  - id: q006
+    goal: 1.1.2
+    depth: decide
+    question: >-
+      Your team's support assistant sends the complete 200-page handbook with every customer question. The demo went
+      well. Now it is supposed to answer 5,000 questions a day. What do you ask for before you agree?
+    points:
+      - "A calculation with real token counts: the handbook is sent 5,000 times a day, not once."
+      - A check that the handbook, the conversation and the answer fit into the context window together.
+      - A comparison with a version that sends only the relevant sections.
+      - A test with real questions, because the cheaper version may miss the right section.
+      - A decision based on cost, waiting time and answer quality together, not on the demo.
+    background: >-
+      A rough estimate is enough to see the problem. If a page has about 500 words, 200 pages are 100,000 words, or
+      about 133,000 tokens. Times 5,000 questions, that is roughly 670 million input tokens a day, before a single
+      answer is written. Providers can charge less for repeated input (prompt caching), which may change the result.
+      So sending everything is not always wrong, but it should be a calculated decision.
+    source:
+      title: "OpenAI: Understanding and counting tokens"
+      url: https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them
+      checked: 2026-12-21
