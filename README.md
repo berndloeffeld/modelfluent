@@ -48,7 +48,7 @@ Environment variables; [`.env.example`](backend/.env.example) has values for dev
 |---|---|
 | `DATABASE_URL` | Address of the Postgres database |
 | `SECRET_KEY` | Random, at least 32 characters: `openssl rand -hex 32` |
-| `ALLOWED_EMAILS` | Who can sign in, separated by commas. Empty: nobody |
+| `ALLOWED_EMAILS` | Who can sign in, separated by commas, in any spelling of the address. Empty: nobody |
 | `RESEND_API_KEY` | Key for sending the codes |
 | `EMAIL_FROM` | Sender of the codes, `ModelFluent <signin@modelfluent.com>` unless set |
 | `DEV_MODE` | `1` only in development: codes go to the log, and the session cookie works without HTTPS |

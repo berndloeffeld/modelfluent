@@ -17,7 +17,7 @@ from app.auth.routes import router
 from app.auth.sessions import get_current_user
 from app.main import create_app
 from app.models import Base, SignInCode, User, UserSession
-from app.settings import Settings, get_settings
+from app.settings import Settings, get_settings, normalize_email
 
 ME = "me@example.com"
 
@@ -106,6 +106,32 @@ def test_an_address_has_one_account_in_any_spelling(client: TestClient, db: Engi
     for email in (ME, " ME@Example.COM "):
         request_code(client, email)
         assert sign_in(client, inbox.code, email).json() == {"email": ME}
+        age_codes(db, timedelta(minutes=2))
+    assert count(db, User) == 1
+
+
+@pytest.mark.parametrize(
+    ("email", "normalized"),
+    [
+        ("Jane.Doe@gmail.com", "janedoe@gmail.com"),
+        ("janedoe+test@gmail.com", "janedoe@gmail.com"),
+        ("jane.doe+a+b@GoogleMail.com", "janedoe@gmail.com"),
+        ("+test@gmail.com", "+test@gmail.com"),
+        ("Jane.Doe+test@example.com", "jane.doe+test@example.com"),
+        ("jane.doe@notgmail.com", "jane.doe@notgmail.com"),
+    ],
+)
+def test_a_google_mailbox_has_one_spelling(email: str, normalized: str) -> None:
+    assert normalize_email(email) == normalized
+
+
+def test_a_google_mailbox_has_one_account(
+    client: TestClient, db: Engine, inbox: Inbox, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("ALLOWED_EMAILS", "jane.doe@googlemail.com")
+    for email in ("jane.doe@googlemail.com", "janedoe+test@gmail.com"):
+        request_code(client, email)
+        assert sign_in(client, inbox.code, email).json() == {"email": "janedoe@gmail.com"}
         age_codes(db, timedelta(minutes=2))
     assert count(db, User) == 1
 

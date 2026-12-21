@@ -36,6 +36,7 @@ A web app in English, for professionals and leaders who work with large language
 ## Accounts
 
 - Sign-in with an email address and a six-digit code. No password.
+- One mailbox is one account: upper case makes no difference, and for Google addresses neither do dots, a `+` suffix or `googlemail.com`.
 - Signing out ends the session on every device.
 - During the closed beta, only the owner can sign in.
 
