@@ -1,6 +1,6 @@
 # ModelFluent plan
 
-As of 2026-12-18. Step 0 is done, the landing page is built, and of step 1 the sign-in and practice work, for the owner only, with the first six questions. What learners learn is in [curriculum.md](curriculum.md), this file says how the product works and in which order it is built.
+As of 2026-12-18. Step 0 is done, the landing page is built, and of step 1 the sign-in and practice work, for the owner only, with the 21 questions of units 1.1 and 1.2. What learners learn is in [curriculum.md](curriculum.md), this file says how the product works and in which order it is built.
 
 Items marked *(proposed)* are not decided yet.
 
