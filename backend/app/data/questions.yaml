@@ -454,3 +454,207 @@ questions:
       title: "Carlini et al.: Extracting Training Data from Large Language Models"
       url: https://arxiv.org/abs/2012.07805
       checked: 2026-12-21
+
+  - id: q022
+    goal: 1.3.1
+    depth: explain
+    question: >-
+      A model has to continue "Tomorrow the weather will be". It gives "sunny" 60 %, "cloudy" 25 %, "cold" 10 %, and
+      many other words share the rest. How does this become one word in the answer?
+    points:
+      - The model itself only delivers the probabilities. Choosing one word is a separate step, called sampling.
+      - >-
+        Usually it is a weighted draw: "sunny" is picked most often, but "cloudy" or "cold" can come up too.
+      - The software can also be set to always take the most likely word, or to exclude very unlikely ones.
+      - The chosen word becomes part of the text and influences everything that follows.
+    background: >-
+      Think of a wheel of fortune with fields of different sizes: "sunny" has the largest field, but it does not win
+      every time. Strictly speaking, the model chooses tokens, which can also be parts of words. The percentages
+      describe how well a word fits the text so far. They are not a weather forecast: the model has not checked
+      tomorrow's weather.
+    source:
+      title: "3Blue1Brown: Large Language Models explained briefly"
+      url: https://www.3blue1brown.com/lessons/mini-llm/
+      checked: 2026-12-21
+
+  - id: q023
+    goal: 1.3.1
+    depth: connect
+    question: >-
+      Why don't chatbots simply always choose the most likely next word? Wouldn't that give the best text?
+    points:
+      - The most likely word at each step does not add up to the best text overall.
+      - Texts written this way tend to be bland and can get stuck in repetition.
+      - People also choose a less expected word now and then, so a little chance sounds more natural.
+      - "Too much chance does harm as well: very unlikely words can derail the text."
+    background: >-
+      Each choice only looks at the next step. A slightly less likely word can open the way to a much better sentence,
+      which the "always the most likely" rule would never find. That is why many systems draw by chance, but only among
+      the reasonably likely candidates. For short answers with one correct solution, always taking the most likely word
+      can still work well.
+    source:
+      title: "Hugging Face: How to generate text"
+      url: https://huggingface.co/blog/how-to-generate
+      checked: 2026-12-21
+
+  - id: q024
+    goal: 1.3.1
+    depth: decide
+    question: >-
+      Your team wants to raffle a prize among 200 customers. Someone suggests pasting the list into the chatbot and
+      asking it to "pick one at random". Is that a fair draw, and what do you do instead?
+    points:
+      - >-
+        No: a language model does choose by chance, but weighted by what it has learned, not with equal chances for all.
+      - Some names or places in the list may be favoured without anyone noticing.
+      - Use a real random generator, for example in a spreadsheet or a raffle tool.
+      - A chatbot can help if it runs a small program that makes the draw. Check that it really did.
+    background: >-
+      Ask a chatbot many times for a random number between 1 and 100, and some numbers will typically come up far more
+      often than others. It gives what looks random in texts, not what is random. The same applies to samples: if you
+      want to check 20 of 1,000 support cases, do not let the model choose them "at random". Pasting a customer list
+      into a chatbot is also a privacy question.
+    source:
+      title: "3Blue1Brown: But what is a GPT?"
+      url: https://www.3blue1brown.com/lessons/gpt/
+      checked: 2026-12-21
+
+  - id: q025
+    goal: 1.3.2
+    depth: explain
+    question: >-
+      Some AI tools have a setting called "temperature". What changes when you turn it up or down, and what stays the
+      same?
+    points:
+      - Temperature controls how strongly the choice of the next word leans towards the most likely candidates.
+      - "Low: the favourites win almost every time, and answers become more uniform and predictable."
+      - "High: less likely words get a better chance, and answers become more varied, but also more error-prone."
+      - "The model itself stays the same: it does not know more or think harder at any setting."
+    background: >-
+      Suppose "sunny" has 60 % and "cold" 10 %. A low temperature widens the gap, so "sunny" is chosen almost always. A
+      high temperature narrows it, and "cold" appears more often. At zero, only the favourite counts. In ordinary
+      chatbots you rarely see this setting: the provider has chosen it for you.
+    source:
+      title: "3Blue1Brown: But what is a GPT?"
+      url: https://www.3blue1brown.com/lessons/gpt/
+      checked: 2026-12-21
+
+  - id: q026
+    goal: 1.3.2
+    depth: connect
+    question: >-
+      Your product's assistant sometimes invents facts. A developer says: "I'll set the temperature to zero, then it
+      will stop." Why is that not a solution?
+    points:
+      - Temperature only changes how a word is chosen, not what the model has learned.
+      - If the most likely continuation is wrong, the model now gives this wrong answer more consistently.
+      - That can even look more trustworthy, because the same answer keeps coming back.
+      - >-
+        What helps more: give the model reliable sources, allow it to say "I don't know", and check answers.
+    background: >-
+      Consistent and correct are two different things: a clock that has stopped always shows the same time. A lower
+      temperature can prevent some slips in which an unlikely wrong word was drawn. But it cannot fill a gap in
+      knowledge. So test with real questions whether the number of errors goes down, not only whether the answers look
+      alike.
+    source:
+      title: "Anthropic: Glossary, Temperature"
+      url: https://platform.claude.com/docs/en/about-claude/glossary
+      checked: 2026-12-21
+
+  - id: q027
+    goal: 1.3.2
+    depth: decide
+    question: >-
+      Your product gets two AI features: one reads the amount and due date from invoices, the other suggests
+      advertising slogans. The team wants to use the same temperature for both. What do you recommend, and what if the
+      model has no such setting?
+    points:
+      - "Invoices: low, because there is one correct answer and variation only does harm."
+      - "Slogans: higher, because you want different and surprising ideas to choose from."
+      - Test the values with real examples instead of adopting a rule of thumb.
+      - >-
+        Without the setting, use the prompt: ask for a strict format for invoices, or for ten clearly different slogans.
+      - "A low temperature does not replace checking: a misread amount can come out the same way every time."
+    background: >-
+      Not every model lets you set the temperature. Anthropic, for example, has removed it for its newer models and
+      recommends steering them through the prompt. So ask early which settings your model offers, especially before
+      switching models: a product that relies on a certain temperature may need new tests.
+    source:
+      title: "Anthropic: Model deprecations"
+      url: https://platform.claude.com/docs/en/about-claude/model-deprecations
+      checked: 2026-12-21
+
+  - id: q028
+    goal: 1.3.3
+    depth: explain
+    question: >-
+      You and a colleague send exactly the same question to the same chatbot and get two different answers. How can
+      that happen?
+    points:
+      - Words are usually drawn by chance from the likely candidates, so two runs can choose differently.
+      - "One different word early on is enough: everything after it builds on it, and the answers drift apart."
+      - >-
+        The visible question may not be the whole input: earlier messages, saved memories or personal settings can
+        differ too.
+      - >-
+        So a different answer does not mean that something is broken, and neither answer is correct just because it was
+        the first.
+    background: >-
+      Imagine two walkers who start at the same place and choose at every fork by chance, with a preference for the
+      wider path. After a few forks they can be far apart. Often the answers differ only in wording and agree in
+      substance. If they contradict each other in substance, treat that as a warning sign and check the matter
+      elsewhere.
+    source:
+      title: "3Blue1Brown: Large Language Models explained briefly"
+      url: https://www.3blue1brown.com/lessons/mini-llm/
+      checked: 2026-12-21
+
+  - id: q029
+    goal: 1.3.3
+    depth: connect
+    question: >-
+      In an experiment, a model was set to always choose the most likely word, so nothing was drawn by chance. The same
+      prompt, sent 1,000 times, still produced 80 different answers. How is that possible?
+    points:
+      - >-
+        The computer rounds the numbers in its calculations, and the order of the steps slightly affects the result.
+      - Many requests are processed together, and how many there are at a time changes these steps.
+      - If two words are almost equally likely, a tiny difference can decide which one is in front.
+      - >-
+        From that word on, the texts diverge. So low temperature makes answers more alike, but does not guarantee
+        identical ones.
+    background: >-
+      The temperature was set to zero in this experiment. The researchers also showed that identical answers are
+      possible if the calculations are made independent of how many requests run together, but that costs speed. When
+      you use a model through a provider, you should not count on it. If a process needs exactly the same result every
+      time, save the answer once and reuse it, or use ordinary software for that step.
+    source:
+      title: "Thinking Machines: Defeating Nondeterminism in LLM Inference"
+      url: https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/
+      checked: 2026-12-21
+
+  - id: q030
+    goal: 1.3.3
+    depth: decide
+    question: >-
+      A colleague has reworded the prompt that sorts your customer feedback into positive and negative. They tried the
+      old and the new version once each and say: "The new one is clearly better, let's switch." What do you reply?
+    points:
+      - "One try each proves little: the same prompt can give a different result next time."
+      - >-
+        Rewording can really matter: even small changes that keep the meaning shift the probabilities, for better or
+        worse.
+      - >-
+        Test both versions on the same set of real feedback that people have already sorted, and run each several times.
+      - Compare how often each version is right and which mistakes it makes, then decide.
+      - >-
+        Repeat the test when you change the model: the better wording for one is not always the better one for another.
+    background: >-
+      In one study, changes to the mere format of a prompt, such as spacing or punctuation, moved the accuracy of some
+      models considerably, in an extreme case by up to 76 percentage points. The models were older and freely available
+      ones, so do not expect such jumps everywhere. But the lesson holds: a prompt in a product deserves a test like
+      any other change.
+    source:
+      title: "Sclar et al.: Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design"
+      url: https://arxiv.org/abs/2310.11324
+      checked: 2026-12-21
